@@ -1,4 +1,4 @@
-"""Check local HTML references and the award gallery catalog without dependencies."""
+"""Проверяет локальные ссылки в HTML и каталог наград средствами стандартной библиотеки."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -7,7 +7,10 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+AWARD_SCRIPT = "assets/js/achievements.js"
+# Пути к файлам просмотра и скачивания могут храниться в атрибутах data-*.
 REFERENCE_ATTRIBUTES = {"href", "src", "data-img", "data-project-src"}
+# Форматы совпадают с GALLERY_FILE_EXTENSIONS в скрипте галереи.
 AWARD_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".pdf"}
 
 
@@ -23,6 +26,7 @@ class ReferenceParser(HTMLParser):
 
 
 def check_html(errors):
+    """Собирает ошибки в путях и возвращает количество страниц и локальных ссылок."""
     pages = sorted(ROOT.rglob("*.html"))
     reference_count = 0
     for page in pages:
@@ -31,11 +35,13 @@ def check_html(errors):
         for attribute, reference in parser.references:
             url = urlsplit(reference)
             if url.scheme or url.netloc or not url.path:
-                continue  # External links, mailto:, data:, and fragment-only links.
+                # Пропускаем внешние адреса, специальные схемы и ссылки только с якорем.
+                continue
 
             reference_count += 1
             path = unquote(url.path)
             target = (ROOT / path.lstrip("/") if path.startswith("/") else page.parent / path).resolve()
+            # Path.resolve() раскрывает переходы через «..» и символические ссылки.
             try:
                 target.relative_to(ROOT)
             except ValueError:
@@ -48,28 +54,30 @@ def check_html(errors):
 
 
 def check_awards(errors):
-    script = ROOT / "assets/js/main.js"
+    """Сверяет записи каталога с файлами в папках наград преподавателя и студентов."""
+    script = ROOT / AWARD_SCRIPT
     source = script.read_text(encoding="utf-8")
+    # Проверка читает буквальный список путей из JavaScript без запуска Node.js.
     catalog = re.search(r"const ACHIEVEMENT_FILES\s*=\s*Object\.freeze\(\s*\{(.*?)\}\s*\)\s*;", source, re.S)
     if not catalog:
-        errors.append("assets/js/main.js: каталог ACHIEVEMENT_FILES не найден")
+        errors.append(f"{AWARD_SCRIPT}: каталог ACHIEVEMENT_FILES не найден")
         return 0
 
     total = 0
     for group in ("teacher", "students"):
         match = re.search(rf"\b{group}:\s*\[(.*?)\]", catalog.group(1), re.S)
         if not match:
-            errors.append(f"assets/js/main.js: отсутствует каталог {group}")
+            errors.append(f"{AWARD_SCRIPT}: отсутствует каталог {group}")
             continue
 
         entries = re.findall(r"'([^']+)'", match.group(1))
         total += len(entries)
         if len(entries) != len(set(entries)):
-            errors.append(f"assets/js/main.js: повторяющиеся файлы в каталоге {group}")
+            errors.append(f"{AWARD_SCRIPT}: повторяющиеся файлы в каталоге {group}")
 
         directory = ROOT / "content/achievements" / group
         actual = {
-            str(file.relative_to(directory)).replace("\\", "/")
+            file.relative_to(directory).as_posix()
             for file in directory.rglob("*")
             if file.is_file() and file.suffix.lower() in AWARD_EXTENSIONS
         } if directory.is_dir() else set()

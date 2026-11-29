@@ -6,12 +6,14 @@ on:
   pull_request:
     branches: [main]
   schedule:
+    # Плановый анализ выполняется и в недели без изменений в репозитории.
     - cron: '17 3 * * 0'
   workflow_dispatch:
 
 permissions:
   actions: read
   contents: read
+  # CodeQL записывает результаты анализа в раздел безопасности репозитория.
   security-events: write
 
 jobs:
