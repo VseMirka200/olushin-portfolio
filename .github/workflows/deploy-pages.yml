@@ -12,6 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
+  # Одновременно выполняется одна публикация, и новый запуск её не прерывает.
   group: github-pages
   cancel-in-progress: false
 
@@ -28,6 +29,7 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Подготовить сайт к публикации
+        # HTML, стили и скрипты готовы к публикации прямо из репозитория.
         uses: actions/upload-pages-artifact@v5
         with:
           path: .

@@ -50,7 +50,8 @@
 | Главная страница | `index.html` |
 | Дополнительные страницы | `pages/` |
 | Стили | `assets/css/` |
-| Клиентский JavaScript | `assets/js/main.js` |
+| Общие компоненты сайта | `assets/js/main.js` |
+| Каталог и галереи достижений | `assets/js/achievements.js` |
 | Изображения и значки | `assets/img/`, `assets/icons/` |
 | Документы и студенческие материалы | `content/` |
 | Локальные проверки | `scripts/check_site.py` |
@@ -75,6 +76,7 @@ python -m http.server 8000
 ```bash
 python scripts/check_site.py
 node --check assets/js/main.js
+node --check assets/js/achievements.js
 ```
 
 Скрипт Python проверяет локальные ссылки HTML и соответствие файлов каталогам достижений; команда Node.js проверяет синтаксис JavaScript. Эти проверки не гарантируют отсутствие всех ошибок или уязвимостей.

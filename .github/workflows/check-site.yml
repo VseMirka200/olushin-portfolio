@@ -22,8 +22,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Скрипт также проверяет пути из атрибутов просмотра и скачивания файлов.
       - name: Проверить ссылки и каталог наград
         run: python scripts/check_site.py
 
       - name: Проверить синтаксис JavaScript
-        run: node --check assets/js/main.js
+        run: |
+          node --check assets/js/main.js
+          node --check assets/js/achievements.js
