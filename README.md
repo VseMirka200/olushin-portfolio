@@ -6,7 +6,7 @@
   **Олюшин Владислав Викторович**  
   Преподаватель специальных дисциплин направления «Информационные системы и программирование»
 
-  **[Открыть сайт-портфолио](https://vsemirka200.github.io/olushin-portfolio/)** · [Сообщить о проблеме](#обратная-связь) · [Безопасность](SECURITY.md)
+  **[Открыть сайт-портфолио](https://vsemirka200.github.io/olushin-portfolio/)** · [Сообщить о проблеме](#обратная-связь) · [Безопасность](#безопасность)
 </div>
 
 ---
@@ -52,6 +52,7 @@
 | Стили | `assets/css/` |
 | Общие компоненты сайта | `assets/js/main.js` |
 | Галереи достижений | `assets/js/achievements.js` |
+| Сгенерированный каталог наград | `assets/js/achievement-files.js` |
 | Изображения и значки | `assets/img/`, `assets/icons/` |
 | Документы и студенческие материалы | `content/` |
 | Локальные проверки | `scripts/check_site.py` |
@@ -69,21 +70,35 @@ python -m http.server 8000
 
 Затем откройте [http://localhost:8000/](http://localhost:8000/) в браузере. Для остановки сервера нажмите `Ctrl+C`.
 
-### Добавление наград
+## Добавление наград
 
-Загрузите файлы в нужную папку репозитория:
-
-| Раздел | Папка |
+| Документ | Папка в репозитории |
 | --- | --- |
-| Сертификаты обучающихся | `content/achievements/students/certificates/` |
-| Дипломы обучающихся | `content/achievements/students/diplomas/` |
-| Награды преподавателя | `content/achievements/teacher/` → `certificates/`, `diplomas/` или `gratitude/` |
+| Сертификат обучающегося | [`content/achievements/students/certificates/`](content/achievements/students/certificates/) |
+| Диплом обучающегося | [`content/achievements/students/diplomas/`](content/achievements/students/diplomas/) |
+| Сертификат преподавателя | [`content/achievements/teacher/certificates/`](content/achievements/teacher/certificates/) |
+| Диплом преподавателя | [`content/achievements/teacher/diplomas/`](content/achievements/teacher/diplomas/) |
+| Благодарность преподавателю | [`content/achievements/teacher/gratitude/`](content/achievements/teacher/gratitude/) |
 
-Галерея поддерживает JPG, JPEG, PNG, WebP, GIF, AVIF и PDF. Для сортировки и фильтрации по дате укажите её в имени файла, например `31_2026-11-30.webp`.
+Галерея поддерживает JPG, JPEG, PNG, WebP, GIF, AVIF и PDF. Для сортировки и фильтрации по дате включите дату выдачи в имя файла в формате `ГГГГ-ММ-ДД`. Например, в имени `31_2026-11-30.webp` число `31` — порядковый номер.
 
-После попадания файлов в ветку `main` GitHub Actions автоматически соберёт каталог и опубликует сайт. Для локального просмотра после добавления или удаления файлов выполните `python scripts/check_site.py --refresh-awards` и обновите страницу.
+### Загрузка через GitHub
 
-### Проверка перед публикацией
+1. Откройте нужную папку на GitHub и выберите ветку для изменений.
+2. Нажмите **Add file → Upload files**, выберите файлы и сохраните их коммитом. [Инструкция GitHub по загрузке файлов](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
+3. Если загрузили файлы в отдельную ветку, откройте Pull Request в `main`. Когда изменения попадут в `main`, GitHub Actions соберёт каталог из папок и опубликует сайт. Статус публикации доступен в [GitHub Actions](https://github.com/VseMirka200/olushin-portfolio/actions/workflows/deploy-pages.yml).
+
+### Просмотр локальных изменений
+
+После добавления, переименования или удаления файлов выполните команду из корня проекта и обновите страницу галереи в браузере.
+
+```bash
+python scripts/check_site.py --refresh-awards
+```
+
+Команда обновит `assets/js/achievement-files.js` и проверит ссылки. Этот каталог создаётся автоматически.
+
+## Проверка перед публикацией
 
 Проверки файлов и JavaScript можно выполнить локально:
 
@@ -132,7 +147,6 @@ olushin-portfolio/
 │   └── check_site.py
 ├── index.html
 ├── README.md
-├── SECURITY.md
 └── LICENSE
 ```
 
@@ -144,9 +158,13 @@ olushin-portfolio/
 
 ## Безопасность
 
-Если вы нашли уязвимость, **не публикуйте подробности в открытом Pull Request или обсуждении**. Порядок конфиденциального обращения описан в [SECURITY.md](SECURITY.md).
+Об уязвимостях сообщайте владельцу сайта по электронной почте. [Написать владельцу](mailto:vladislav-olyushin@mail.ru)
 
 Этот проект — публичное портфолио, а не сервис авторизации, обработки платежей или хранения учётных записей пользователей. Однако особое внимание уделяется безопасности публикуемых документов, внешних ссылок и клиентского JavaScript.
+
+## Обратная связь
+
+Вопросы о сайте и замечания по его работе можно отправить владельцу. [Написать владельцу](mailto:vladislav-olyushin@mail.ru)
 
 ## Лицензия и использование материалов
 
