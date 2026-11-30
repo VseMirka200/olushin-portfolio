@@ -51,7 +51,7 @@
 | Дополнительные страницы | `pages/` |
 | Стили | `assets/css/` |
 | Общие компоненты сайта | `assets/js/main.js` |
-| Каталог и галереи достижений | `assets/js/achievements.js` |
+| Галереи достижений | `assets/js/achievements.js` |
 | Изображения и значки | `assets/img/`, `assets/icons/` |
 | Документы и студенческие материалы | `content/` |
 | Локальные проверки | `scripts/check_site.py` |
@@ -69,6 +69,20 @@ python -m http.server 8000
 
 Затем откройте [http://localhost:8000/](http://localhost:8000/) в браузере. Для остановки сервера нажмите `Ctrl+C`.
 
+### Добавление наград
+
+Загрузите файлы в нужную папку репозитория:
+
+| Раздел | Папка |
+| --- | --- |
+| Сертификаты обучающихся | `content/achievements/students/certificates/` |
+| Дипломы обучающихся | `content/achievements/students/diplomas/` |
+| Награды преподавателя | `content/achievements/teacher/` → `certificates/`, `diplomas/` или `gratitude/` |
+
+Галерея поддерживает JPG, JPEG, PNG, WebP, GIF, AVIF и PDF. Для сортировки и фильтрации по дате укажите её в имени файла, например `31_2026-11-30.webp`.
+
+После попадания файлов в ветку `main` GitHub Actions автоматически соберёт каталог и опубликует сайт. Для локального просмотра после добавления или удаления файлов выполните `python scripts/check_site.py --refresh-awards` и обновите страницу.
+
 ### Проверка перед публикацией
 
 Проверки файлов и JavaScript можно выполнить локально:
@@ -76,6 +90,7 @@ python -m http.server 8000
 ```bash
 python scripts/check_site.py
 node --check assets/js/main.js
+node --check assets/js/achievement-files.js
 node --check assets/js/achievements.js
 ```
 
