@@ -1,13 +1,14 @@
-"""Проверяет локальные ссылки в HTML и каталог наград средствами стандартной библиотеки."""
+"""Обновляет каталог наград и проверяет локальные ссылки сайта."""
 
+import argparse
 from html.parser import HTMLParser
+import json
 from pathlib import Path
-import re
 import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-AWARD_SCRIPT = "assets/js/achievements.js"
+AWARD_CATALOG = Path("assets/js/achievement-files.js")
 # Пути к файлам просмотра и скачивания могут храниться в атрибутах data-*.
 REFERENCE_ATTRIBUTES = {"href", "src", "data-img", "data-project-src"}
 # Форматы совпадают с GALLERY_FILE_EXTENSIONS в скрипте галереи.
@@ -53,47 +54,36 @@ def check_html(errors):
     return len(pages), reference_count
 
 
-def check_awards(errors):
-    """Сверяет записи каталога с файлами в папках наград преподавателя и студентов."""
-    script = ROOT / AWARD_SCRIPT
-    source = script.read_text(encoding="utf-8")
-    # Проверка читает буквальный список путей из JavaScript без запуска Node.js.
-    catalog = re.search(r"const ACHIEVEMENT_FILES\s*=\s*Object\.freeze\(\s*\{(.*?)\}\s*\)\s*;", source, re.S)
-    if not catalog:
-        errors.append(f"{AWARD_SCRIPT}: каталог ACHIEVEMENT_FILES не найден")
-        return 0
-
-    total = 0
+def update_awards(errors, refresh):
+    """Собирает каталог из папок наград и при необходимости сохраняет его."""
+    catalog = {}
     for group in ("teacher", "students"):
-        match = re.search(rf"\b{group}:\s*\[(.*?)\]", catalog.group(1), re.S)
-        if not match:
-            errors.append(f"{AWARD_SCRIPT}: отсутствует каталог {group}")
-            continue
-
-        entries = re.findall(r"'([^']+)'", match.group(1))
-        total += len(entries)
-        if len(entries) != len(set(entries)):
-            errors.append(f"{AWARD_SCRIPT}: повторяющиеся файлы в каталоге {group}")
-
         directory = ROOT / "content/achievements" / group
-        actual = {
+        catalog[group] = sorted(
             file.relative_to(directory).as_posix()
             for file in directory.rglob("*")
             if file.is_file() and file.suffix.lower() in AWARD_EXTENSIONS
-        } if directory.is_dir() else set()
-        listed = set(entries)
-        for name in sorted(listed - actual):
-            errors.append(f"{group}: в каталоге указан отсутствующий файл {name}")
-        for name in sorted(actual - listed):
-            errors.append(f"{group}: файл не добавлен в каталог {name}")
-
-    return total
+        )
+    source = (
+        "// Каталог создаётся командой python scripts/check_site.py --refresh-awards.\n"
+        f"const ACHIEVEMENT_FILES = Object.freeze({json.dumps(catalog, indent=2)});\n"
+    )
+    target = ROOT / AWARD_CATALOG
+    if not target.is_file() or target.read_text(encoding="utf-8") != source:
+        if refresh:
+            target.write_text(source, encoding="utf-8", newline="\n")
+        else:
+            errors.append(f"{AWARD_CATALOG}: выполните python scripts/check_site.py --refresh-awards")
+    return sum(len(files) for files in catalog.values())
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-awards", action="store_true", help="обновить каталог наград перед проверкой")
+    args = parser.parse_args()
     errors = []
+    awards = update_awards(errors, args.refresh_awards)
     pages, references = check_html(errors)
-    awards = check_awards(errors)
     if errors:
         print("Проверка сайта завершилась с ошибками:", file=sys.stderr)
         for error in errors:
