@@ -1,6 +1,16 @@
 # Работы студентов
 
-Подборка учебных проектов, выпускных работ и практических материалов студентов.
+<div class="portfolio-lead" markdown="1">
+
+Подборка учебных проектов, выпускных работ и практических материалов студентов — от веб-приложений до программных решений.
+
+</div>
+
+<div class="portfolio-projects" markdown="1">
+
+<div class="portfolio-panel portfolio-project" markdown="1">
+
+<span class="portfolio-eyebrow">Проект 01</span>
 
 ## «Библиотека» — программа учёта книг и выдач
 
@@ -8,7 +18,13 @@
 
 **Авторы:** Темиева Тамина Эминовна; Ковалевская София Юлиановна.
 
-[Скачать проект](content/students-work/library-temieva-kovalevskaya.zip)
+[Скачать проект](content/students-work/library-temieva-kovalevskaya.zip){ .md-button }
+
+</div>
+
+<div class="portfolio-panel portfolio-project" markdown="1">
+
+<span class="portfolio-eyebrow">Проект 02</span>
 
 ## «Кинотеатр» — веб-приложение для работы с сеансами и билетами
 
@@ -16,7 +32,13 @@
 
 **Авторы:** Ильчук Дмитрий Александрович; Гельмель Александр Александрович.
 
-[Скачать проект](content/students-work/cinema-ilchuk-gelmel.zip)
+[Скачать проект](content/students-work/cinema-ilchuk-gelmel.zip){ .md-button }
+
+</div>
+
+<div class="portfolio-panel portfolio-project" markdown="1">
+
+<span class="portfolio-eyebrow">Проект 03</span>
 
 ## «Поехали! Славгород» — расписание транспорта
 
@@ -24,7 +46,13 @@
 
 **Авторы:** Баранов Илья Павлович; Олюшин Владислав Викторович.
 
-[Открыть PDF](content/students-work/lets_go_slavgorod.pdf) · [Открыть сайт проекта](https://vsemirka200.github.io/lets-go-slavgorod/) · [Открыть проект](https://github.com/VseMirka200/lets-go-slavgorod)
+[Открыть PDF](content/students-work/lets_go_slavgorod.pdf){ .md-button } [Открыть сайт проекта](https://vsemirka200.github.io/lets-go-slavgorod/){ .md-button } [Открыть проект](https://github.com/VseMirka200/lets-go-slavgorod){ .md-button }
+
+</div>
+
+<div class="portfolio-panel portfolio-project" markdown="1">
+
+<span class="portfolio-eyebrow">Проект 04</span>
 
 ## Разработка ПО «Мультифора»
 
@@ -32,7 +60,13 @@
 
 **Авторы:** Щипко Максим Евгеньевич; Сажнева Анна Владимировна; Олюшин Владислав Викторович.
 
-[Открыть PDF](content/students-work/multifora.pdf) · [Открыть сайт проекта](https://vsemirka200.github.io/multifora/) · [Открыть проект](https://github.com/VseMirka200/multifora)
+[Открыть PDF](content/students-work/multifora.pdf){ .md-button } [Открыть сайт проекта](https://vsemirka200.github.io/multifora/){ .md-button } [Открыть проект](https://github.com/VseMirka200/multifora){ .md-button }
+
+</div>
+
+<div class="portfolio-panel portfolio-project" markdown="1">
+
+<span class="portfolio-eyebrow">Проект 05</span>
 
 ## Разработка веб-сайта бар «Прибой»
 
@@ -40,7 +74,13 @@
 
 **Автор:** Комаров Сергей Николаевич.
 
-[Открыть PDF](content/students-work/bar_priboy/bar_priboy.pdf) · [Скачать проект](content/students-work/bar_priboy/bar_priboy.zip)
+[Открыть PDF](content/students-work/bar_priboy/bar_priboy.pdf){ .md-button } [Скачать проект](content/students-work/bar_priboy/bar_priboy.zip){ .md-button }
+
+</div>
+
+<div class="portfolio-panel portfolio-project" markdown="1">
+
+<span class="portfolio-eyebrow">Проект 06</span>
 
 ## Разработка веб-сайта по продаже комплектующих
 
@@ -48,4 +88,8 @@
 
 **Автор:** Осипов Егор Романович.
 
-[Открыть PDF](content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.pdf) · [Скачать проект](content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.zip)
+[Открыть PDF](content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.pdf){ .md-button } [Скачать проект](content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.zip){ .md-button }
+
+</div>
+
+</div>

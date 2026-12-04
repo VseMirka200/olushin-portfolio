@@ -1,137 +1,215 @@
 # Достижения преподавателя
 
-Нажмите на изображение или ссылку, чтобы открыть оригинал документа.
+<div class="portfolio-lead" markdown="1">
+
+Профессиональные награды, дипломы, сертификаты и благодарности. Нажмите на документ, чтобы открыть оригинал.
+
+</div>
+
+<div class="portfolio-facts" markdown="1">
+
+-   **4**
+
+    Дипломы
+
+-   **14**
+
+    Сертификаты
+
+-   **11**
+
+    Благодарности
+
+</div>
 
 ## Дипломы
 
-<div class="grid cards" markdown>
+<div class="grid cards portfolio-gallery" markdown="1">
 
--   [![Диплом — 27_2026-09-24](../content/achievements/teacher/diplomas/27_2026-09-24.webp)](../content/achievements/teacher/diplomas/27_2026-09-24.webp)
+-   [![Диплом · 24.09.2026](../content/achievements/teacher/diplomas/27_2026-09-24.webp)](../content/achievements/teacher/diplomas/27_2026-09-24.webp)
 
-    Диплом — 27_2026-09-24
+    **Диплом**
 
--   [![Диплом — 15_06_2025](../content/achievements/teacher/diplomas/15_06_2025.webp)](../content/achievements/teacher/diplomas/15_06_2025.webp)
+    24.09.2026
 
-    Диплом — 15_06_2025
+-   [![Диплом · 15.06.2025](../content/achievements/teacher/diplomas/15_06_2025.webp)](../content/achievements/teacher/diplomas/15_06_2025.webp)
 
--   [![Диплом — 06_2025-undated](../content/achievements/teacher/diplomas/06_2025-undated.webp)](../content/achievements/teacher/diplomas/06_2025-undated.webp)
+    **Диплом**
 
-    Диплом — 06_2025-undated
+    15.06.2025
 
--   [![Диплом — 04_2025-undated](../content/achievements/teacher/diplomas/04_2025-undated.webp)](../content/achievements/teacher/diplomas/04_2025-undated.webp)
+-   [![Диплом · 2025 год · без точной даты](../content/achievements/teacher/diplomas/06_2025-undated.webp)](../content/achievements/teacher/diplomas/06_2025-undated.webp)
 
-    Диплом — 04_2025-undated
+    **Диплом**
+
+    2025 год · без точной даты
+
+-   [![Диплом · 2025 год · без точной даты](../content/achievements/teacher/diplomas/04_2025-undated.webp)](../content/achievements/teacher/diplomas/04_2025-undated.webp)
+
+    **Диплом**
+
+    2025 год · без точной даты
 
 </div>
 
 ## Сертификаты
 
-<div class="grid cards" markdown>
+<div class="grid cards portfolio-gallery" markdown="1">
 
--   [![Сертификат — 28_2026-11-19](../content/achievements/teacher/certificates/28_2026-11-19.webp)](../content/achievements/teacher/certificates/28_2026-11-19.webp)
+-   [![Сертификат · 19.11.2026](../content/achievements/teacher/certificates/28_2026-11-19.webp)](../content/achievements/teacher/certificates/28_2026-11-19.webp)
 
-    Сертификат — 28_2026-11-19
+    **Сертификат**
 
--   [![Сертификат — 26_2026-undated](../content/achievements/teacher/certificates/26_2026-undated.webp)](../content/achievements/teacher/certificates/26_2026-undated.webp)
+    19.11.2026
 
-    Сертификат — 26_2026-undated
+-   [![Сертификат · 13.09.2026](../content/achievements/teacher/certificates/25_2026-09-13.webp)](../content/achievements/teacher/certificates/25_2026-09-13.webp)
 
--   [![Сертификат — 25_2026-09-13](../content/achievements/teacher/certificates/25_2026-09-13.webp)](../content/achievements/teacher/certificates/25_2026-09-13.webp)
+    **Сертификат**
 
-    Сертификат — 25_2026-09-13
+    13.09.2026
 
--   [![Сертификат — 24_2026-09-13](../content/achievements/teacher/certificates/24_2026-09-13.webp)](../content/achievements/teacher/certificates/24_2026-09-13.webp)
+-   [![Сертификат · 13.09.2026](../content/achievements/teacher/certificates/24_2026-09-13.webp)](../content/achievements/teacher/certificates/24_2026-09-13.webp)
 
-    Сертификат — 24_2026-09-13
+    **Сертификат**
 
--   [![Сертификат — 23_2026-09-13](../content/achievements/teacher/certificates/23_2026-09-13.webp)](../content/achievements/teacher/certificates/23_2026-09-13.webp)
+    13.09.2026
 
-    Сертификат — 23_2026-09-13
+-   [![Сертификат · 13.09.2026](../content/achievements/teacher/certificates/23_2026-09-13.webp)](../content/achievements/teacher/certificates/23_2026-09-13.webp)
 
--   [![Сертификат — 17_2024-12-25](../content/achievements/teacher/certificates/17_2024-12-25.webp)](../content/achievements/teacher/certificates/17_2024-12-25.webp)
+    **Сертификат**
 
-    Сертификат — 17_2024-12-25
+    13.09.2026
 
--   [![Сертификат — 15_2026-01-16](../content/achievements/teacher/certificates/15_2026-01-16.webp)](../content/achievements/teacher/certificates/15_2026-01-16.webp)
+-   [![Сертификат · 16.01.2026](../content/achievements/teacher/certificates/15_2026-01-16.webp)](../content/achievements/teacher/certificates/15_2026-01-16.webp)
 
-    Сертификат — 15_2026-01-16
+    **Сертификат**
 
--   [![Сертификат — 13_2025-12-26](../content/achievements/teacher/certificates/13_2025-12-26.webp)](../content/achievements/teacher/certificates/13_2025-12-26.webp)
+    16.01.2026
 
-    Сертификат — 13_2025-12-26
+-   [![Сертификат · 2026 год · без точной даты](../content/achievements/teacher/certificates/26_2026-undated.webp)](../content/achievements/teacher/certificates/26_2026-undated.webp)
 
--   [![Сертификат — 12_2025-12-26](../content/achievements/teacher/certificates/12_2025-12-26.webp)](../content/achievements/teacher/certificates/12_2025-12-26.webp)
+    **Сертификат**
 
-    Сертификат — 12_2025-12-26
+    2026 год · без точной даты
 
--   [![Сертификат — 10_2025-11-14](../content/achievements/teacher/certificates/10_2025-11-14.webp)](../content/achievements/teacher/certificates/10_2025-11-14.webp)
+-   [![Сертификат · 26.12.2025](../content/achievements/teacher/certificates/13_2025-12-26.webp)](../content/achievements/teacher/certificates/13_2025-12-26.webp)
 
-    Сертификат — 10_2025-11-14
+    **Сертификат**
 
--   [![Сертификат — 05_2025-05-22](../content/achievements/teacher/certificates/05_2025-05-22.webp)](../content/achievements/teacher/certificates/05_2025-05-22.webp)
+    26.12.2025
 
-    Сертификат — 05_2025-05-22
+-   [![Сертификат · 26.12.2025](../content/achievements/teacher/certificates/12_2025-12-26.webp)](../content/achievements/teacher/certificates/12_2025-12-26.webp)
 
--   [![Сертификат — 03_2025-10-07](../content/achievements/teacher/certificates/03_2025-10-07.webp)](../content/achievements/teacher/certificates/03_2025-10-07.webp)
+    **Сертификат**
 
-    Сертификат — 03_2025-10-07
+    26.12.2025
 
--   [![Сертификат — 02_2025-10-07](../content/achievements/teacher/certificates/02_2025-10-07.webp)](../content/achievements/teacher/certificates/02_2025-10-07.webp)
+-   [![Сертификат · 14.11.2025](../content/achievements/teacher/certificates/10_2025-11-14.webp)](../content/achievements/teacher/certificates/10_2025-11-14.webp)
 
-    Сертификат — 02_2025-10-07
+    **Сертификат**
 
--   [![Сертификат — 01_2025-undated](../content/achievements/teacher/certificates/01_2025-undated.webp)](../content/achievements/teacher/certificates/01_2025-undated.webp)
+    14.11.2025
 
-    Сертификат — 01_2025-undated
+-   [![Сертификат · 07.10.2025](../content/achievements/teacher/certificates/03_2025-10-07.webp)](../content/achievements/teacher/certificates/03_2025-10-07.webp)
+
+    **Сертификат**
+
+    07.10.2025
+
+-   [![Сертификат · 07.10.2025](../content/achievements/teacher/certificates/02_2025-10-07.webp)](../content/achievements/teacher/certificates/02_2025-10-07.webp)
+
+    **Сертификат**
+
+    07.10.2025
+
+-   [![Сертификат · 22.05.2025](../content/achievements/teacher/certificates/05_2025-05-22.webp)](../content/achievements/teacher/certificates/05_2025-05-22.webp)
+
+    **Сертификат**
+
+    22.05.2025
+
+-   [![Сертификат · 2025 год · без точной даты](../content/achievements/teacher/certificates/01_2025-undated.webp)](../content/achievements/teacher/certificates/01_2025-undated.webp)
+
+    **Сертификат**
+
+    2025 год · без точной даты
+
+-   [![Сертификат · 25.12.2024](../content/achievements/teacher/certificates/17_2024-12-25.webp)](../content/achievements/teacher/certificates/17_2024-12-25.webp)
+
+    **Сертификат**
+
+    25.12.2024
 
 </div>
 
 ## Благодарности
 
-<div class="grid cards" markdown>
+<div class="grid cards portfolio-gallery" markdown="1">
 
--   [![Благодарность — 22_2026-undated](../content/achievements/teacher/gratitude/22_2026-undated.webp)](../content/achievements/teacher/gratitude/22_2026-undated.webp)
+-   [![Благодарность · 18.04.2026](../content/achievements/teacher/gratitude/21_2026-04-18.webp)](../content/achievements/teacher/gratitude/21_2026-04-18.webp)
 
-    Благодарность — 22_2026-undated
+    **Благодарность**
 
--   [![Благодарность — 21_2026-04-18](../content/achievements/teacher/gratitude/21_2026-04-18.webp)](../content/achievements/teacher/gratitude/21_2026-04-18.webp)
+    18.04.2026
 
-    Благодарность — 21_2026-04-18
+-   [![Благодарность · 19.03.2026](../content/achievements/teacher/gratitude/20_2026-03-19.webp)](../content/achievements/teacher/gratitude/20_2026-03-19.webp)
 
--   [![Благодарность — 20_2026-03-19](../content/achievements/teacher/gratitude/20_2026-03-19.webp)](../content/achievements/teacher/gratitude/20_2026-03-19.webp)
+    **Благодарность**
 
-    Благодарность — 20_2026-03-19
+    19.03.2026
 
--   [![Благодарность — 19_2026-undated](../content/achievements/teacher/gratitude/19_2026-undated.webp)](../content/achievements/teacher/gratitude/19_2026-undated.webp)
+-   [![Благодарность · 2026 год · без точной даты](../content/achievements/teacher/gratitude/22_2026-undated.webp)](../content/achievements/teacher/gratitude/22_2026-undated.webp)
 
-    Благодарность — 19_2026-undated
+    **Благодарность**
 
--   [![Благодарность — 18_2026-undated](../content/achievements/teacher/gratitude/18_2026-undated.webp)](../content/achievements/teacher/gratitude/18_2026-undated.webp)
+    2026 год · без точной даты
 
-    Благодарность — 18_2026-undated
+-   [![Благодарность · 2026 год · без точной даты](../content/achievements/teacher/gratitude/19_2026-undated.webp)](../content/achievements/teacher/gratitude/19_2026-undated.webp)
 
--   [![Благодарность — 16_2025-12-26](../content/achievements/teacher/gratitude/16_2025-12-26.webp)](../content/achievements/teacher/gratitude/16_2025-12-26.webp)
+    **Благодарность**
 
-    Благодарность — 16_2025-12-26
+    2026 год · без точной даты
 
--   [![Благодарность — 14_2026-undated](../content/achievements/teacher/gratitude/14_2026-undated.webp)](../content/achievements/teacher/gratitude/14_2026-undated.webp)
+-   [![Благодарность · 2026 год · без точной даты](../content/achievements/teacher/gratitude/18_2026-undated.webp)](../content/achievements/teacher/gratitude/18_2026-undated.webp)
 
-    Благодарность — 14_2026-undated
+    **Благодарность**
 
--   [![Благодарность — 11_2025-undated](../content/achievements/teacher/gratitude/11_2025-undated.webp)](../content/achievements/teacher/gratitude/11_2025-undated.webp)
+    2026 год · без точной даты
 
-    Благодарность — 11_2025-undated
+-   [![Благодарность · 2026 год · без точной даты](../content/achievements/teacher/gratitude/14_2026-undated.webp)](../content/achievements/teacher/gratitude/14_2026-undated.webp)
 
--   [![Благодарность — 09_2025-05-30](../content/achievements/teacher/gratitude/09_2025-05-30.webp)](../content/achievements/teacher/gratitude/09_2025-05-30.webp)
+    **Благодарность**
 
-    Благодарность — 09_2025-05-30
+    2026 год · без точной даты
 
--   [![Благодарность — 08_2025-undated](../content/achievements/teacher/gratitude/08_2025-undated.webp)](../content/achievements/teacher/gratitude/08_2025-undated.webp)
+-   [![Благодарность · 26.12.2025](../content/achievements/teacher/gratitude/16_2025-12-26.webp)](../content/achievements/teacher/gratitude/16_2025-12-26.webp)
 
-    Благодарность — 08_2025-undated
+    **Благодарность**
 
--   [![Благодарность — 07_2025-03-20](../content/achievements/teacher/gratitude/07_2025-03-20.webp)](../content/achievements/teacher/gratitude/07_2025-03-20.webp)
+    26.12.2025
 
-    Благодарность — 07_2025-03-20
+-   [![Благодарность · 30.05.2025](../content/achievements/teacher/gratitude/09_2025-05-30.webp)](../content/achievements/teacher/gratitude/09_2025-05-30.webp)
+
+    **Благодарность**
+
+    30.05.2025
+
+-   [![Благодарность · 20.03.2025](../content/achievements/teacher/gratitude/07_2025-03-20.webp)](../content/achievements/teacher/gratitude/07_2025-03-20.webp)
+
+    **Благодарность**
+
+    20.03.2025
+
+-   [![Благодарность · 2025 год · без точной даты](../content/achievements/teacher/gratitude/11_2025-undated.webp)](../content/achievements/teacher/gratitude/11_2025-undated.webp)
+
+    **Благодарность**
+
+    2025 год · без точной даты
+
+-   [![Благодарность · 2025 год · без точной даты](../content/achievements/teacher/gratitude/08_2025-undated.webp)](../content/achievements/teacher/gratitude/08_2025-undated.webp)
+
+    **Благодарность**
+
+    2025 год · без точной даты
 
 </div>
