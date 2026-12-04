@@ -38,6 +38,9 @@ theme:
 extra_css:
   - stylesheets/portfolio.css
 
+extra_javascript:
+  - javascripts/achievement-filters.js
+
 plugins:
   - search:
       lang: ru
