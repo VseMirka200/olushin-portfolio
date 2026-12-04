@@ -1,0 +1,65 @@
+name: Сборка и публикация портфолио
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - run: python -m pip install -r tools/requirements.txt
+      - name: Проверить актуальность галерей
+        run: |
+          python tools/achievements/generate.py
+          git diff --exit-code -- portfolio/achievements
+      - run: python -m mkdocs build --strict
+      - name: Проверить опубликованные материалы
+        run: |
+          python - <<'PY'
+          from filecmp import cmp
+          from pathlib import Path
+
+          portfolio = Path("portfolio")
+          for path in (portfolio / "content").rglob("*"):
+              if path.is_file():
+                  published = Path("site") / path.relative_to(portfolio)
+                  if not published.is_file():
+                      raise SystemExit(f"Не найден файл: {published}")
+                  if not cmp(path, published, shallow=False):
+                      raise SystemExit(f"Файл изменён: {published}")
+          PY
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        id: deployment
