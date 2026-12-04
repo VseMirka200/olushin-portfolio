@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "🔒 Конфиденциальное сообщение"
+    url: "https://github.com/VseMirka200/olushin-portfolio/blob/main/docs/project/security.md"
+    about: "Сообщайте об уязвимостях и персональных данных конфиденциально по указанным в политике каналам."
