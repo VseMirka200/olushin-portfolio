@@ -14,7 +14,7 @@
 
     Дипломы
 
--   **16**
+-   **17**
 
     Сертификаты
 
@@ -113,6 +113,12 @@
 ## Сертификаты
 
 <div class="grid cards portfolio-gallery" markdown="1" data-category="certificates" data-label="Сертификаты" data-audience="students">
+
+-   [![Сертификат · 18.11.2026](../content/achievements/students/certificates/31_2026-11-18.webp)](../content/achievements/students/certificates/31_2026-11-18.webp){ data-name="31_2026-11-18" data-year="2026" data-date="2026-11-18" data-academic="2026%E2%80%932027" data-person="%D0%98%D0%B2%D0%B0%D1%89%D0%B5%D0%BD%D0%BA%D0%BE%20%D0%A4%D0%B5%D0%B4%D0%BE%D1%80%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87" data-event="%D0%98%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D1%85%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BE%D0%B2%20%D0%BD%D0%B0%20Python.%20%D0%A1%D0%9F%D0%9E.%20%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%E2%80%94%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%201%2C%20%D0%90%D0%B9%D1%81%D0%BC%D0%B0%D1%80%D1%82" }
+
+    **Сертификат**
+
+    18.11.2026
 
 -   [![Сертификат · 18.11.2026](../content/achievements/students/certificates/26_2026-11-18.webp)](../content/achievements/students/certificates/26_2026-11-18.webp){ data-name="26_2026-11-18" data-year="2026" data-date="2026-11-18" data-academic="2026%E2%80%932027" data-person="%D0%97%D0%B0%D1%85%D0%B0%D1%80%D1%87%D0%B5%D0%BD%D0%BA%D0%BE%20%D0%AD%D0%BB%D1%8C%D0%B2%D0%B8%D1%80%D0%B0%20%D0%98%D0%B3%D0%BE%D1%80%D0%B5%D0%B2%D0%BD%D0%B0" data-event="%D0%98%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D1%85%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BE%D0%B2%20%D0%BD%D0%B0%20Python.%20%D0%A1%D0%9F%D0%9E.%20%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%E2%80%94%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%201%2C%20%D0%90%D0%B9%D1%81%D0%BC%D0%B0%D1%80%D1%82" }
 
