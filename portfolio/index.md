@@ -79,6 +79,12 @@ hide:
 
     Учебные проекты, документы и архивы.
 
+-   <span class="portfolio-eyebrow">06 / Материалы</span>
+
+    **Учебные и методические материалы**
+
+    [Преподавателя](materials/teacher.md) · [Студентов](materials/students.md)
+
 </div>
 
 ## Место работы и контакты

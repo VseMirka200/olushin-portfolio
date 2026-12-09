@@ -41,7 +41,15 @@
   function addDescription(card, person, event) {
     if (!person && !event) return;
     const description = element("div", {class: "achievement-description"});
-    if (person) description.append(element("strong", {}, person));
+    if (person) {
+      const names = person.split(";").map((name) => name.trim()).filter(Boolean);
+      const authors = element("strong");
+      names.forEach((name, index) => {
+        if (index > 0) authors.append(element("br"));
+        authors.append(name + (index < names.length - 1 ? ";" : ""));
+      });
+      description.append(authors);
+    }
     if (event) description.append(element("span", {}, event));
 
     // У изображения дата находится в последнем абзаце, у PDF она входит в текст ссылки.
@@ -54,7 +62,7 @@
     const list = gallery.querySelector(":scope > ul");
     if (!list) return null;
 
-    const {category, label, audience} = gallery.dataset;
+    const {category, label, audience, kind} = gallery.dataset;
     const cards = [];
     // Генератор записывает данные на ссылке, сохраняя обычную Markdown-галерею.
     for (const card of list.children) {
@@ -64,8 +72,9 @@
       const filename = decodeURIComponent(name);
       const personName = decodeURIComponent(person);
       const eventName = decodeURIComponent(event);
-      const searchText = normalize([card.textContent, label, filename, personName, eventName].join(" "));
-      addDescription(card, audience === "students" ? personName : "", eventName);
+      const searchText = normalize([card.textContent, label, filename, personName, eventName, year, date, decodeURIComponent(academic)].join(" "));
+      // У материалов сведения уже присутствуют в Markdown и индексе поиска сайта.
+      if (kind !== "materials") addDescription(card, audience === "students" ? personName : "", eventName);
       cards.push({
         card,
         category,
@@ -94,20 +103,21 @@
     const all = groups.flatMap((group) => group.cards);
     if (!all.length) return;
 
+    const materials = galleries[0]?.dataset.kind === "materials";
     const form = element("form", {
       class: "achievement-filters",
       role: "search",
-      "aria-label": "Поиск и фильтры наград",
+      "aria-label": materials ? "Поиск и фильтры материалов" : "Поиск и фильтры наград",
     });
     const search = element("input", {
       type: "search",
       name: "q",
-      placeholder: "Фамилия, мероприятие, дата…",
+      placeholder: materials ? "Название, автор, мероприятие, год…" : "Фамилия, мероприятие, дата…",
       autocomplete: "off",
     });
     const category = select("category", [
       ["", "Все категории"],
-      ...groups.map(({category, label}) => [category, label]),
+      ...new Map(groups.map(({category, label}) => [category, label])),
     ]);
     const year = select("year", yearOptions(all, "year", "Все годы", "Год не указан"));
     const academic = select("academic", yearOptions(all, "academic", "Все учебные годы", "Не определён"));
@@ -133,16 +143,18 @@
     const grid = element("div", {class: "achievement-filter-grid"});
     grid.append(
       field("Категория", category),
-      field("Год выдачи", year),
-      field("Учебный год", academic),
-      field("Точная дата", dateType),
-      field("С даты", from),
-      field("По дату", to),
+      field(materials ? "Год" : "Год выдачи", year),
+      ...(!materials || all.some((card) => card.academic) ? [field("Учебный год", academic)] : []),
+      ...(!materials || all.some((card) => card.date) ? [
+        field("Точная дата", dateType),
+        field("С даты", from),
+        field("По дату", to),
+      ] : []),
       field("Сортировка", sort),
     );
     const footer = element("div", {class: "achievement-filter-footer"});
     footer.append(status, reset);
-    form.append(field("Поиск по наградам", search), grid, footer);
+    form.append(field(materials ? "Поиск по материалам" : "Поиск по наградам", search), grid, footer);
 
     const facts = article.querySelector(".portfolio-facts");
     if (facts) facts.after(form, empty);

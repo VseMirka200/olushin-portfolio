@@ -1,0 +1,38 @@
+{
+  "students": [
+    {
+      "id": "lift-2025",
+      "title": "«Лифт в будущее» — 2025",
+      "year": "2025",
+      "category": "presentations",
+      "category_label": "Презентации",
+      "person": "Баранов Илья Павлович",
+      "mentor": "Олюшин Владислав Викторович",
+      "event": "Стипендиальная программа «Система»",
+      "nomination": "Технологии для комфортной жизни",
+      "format": "PPTX в ZIP",
+      "file": "content/materials/students/lift-2025.zip",
+      "original_filename": "Лифт 2025.pptx",
+      "description": "Презентация с демонстрацией мобильного приложения с расписанием транспорта Славгорода.",
+      "sha256": "4d7162119bbc8b9a3629400bbbfeb08fd0043fa70cbbd8023e0a181d1719b156",
+      "size_bytes": 58547734
+    },
+    {
+      "id": "lift-2026",
+      "title": "«Лифт в будущее» — 2026",
+      "year": "2026",
+      "category": "presentations",
+      "category_label": "Презентации",
+      "person": "Баранов Илья Павлович",
+      "mentor": "Олюшин Владислав Викторович",
+      "event": "Стипендиальная программа «Система»",
+      "nomination": "Технологии для комфортной жизни",
+      "format": "PPTX в ZIP",
+      "file": "content/materials/students/lift-2026.zip",
+      "original_filename": "Лифт 2026.pptx",
+      "description": "Презентация проекта автоматизации формирования и корректировки учебного расписания техникума.",
+      "sha256": "9b32a4679d22d942d0a52e62847e14c13247e160f3464fc2b0e45131d1a212b1",
+      "size_bytes": 41961004
+    }
+  ]
+}

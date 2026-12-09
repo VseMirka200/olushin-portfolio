@@ -6,6 +6,8 @@
 
 Результаты участия студентов в конкурсах, олимпиадах и проектах. Нажмите на документ, чтобы открыть оригинал.
 
+**Примечание:** все дипломы, сертификаты и другие документы, представленные в данном разделе, опубликованы с согласия лиц, указанных в них. Материалы размещены в информационных целях для демонстрации достижений студентов. По вопросам размещения или удаления документов можно обратиться через обратную связь.
+
 </div>
 
 <div class="portfolio-facts" markdown="1">
@@ -42,7 +44,7 @@
 
     2026 год · без точной даты
 
--   [![Диплом · 2026 год · без точной даты](../content/achievements/students/diplomas/14_2026-undated.webp)](../content/achievements/students/diplomas/14_2026-undated.webp){ data-name="14_2026-undated" data-year="2026" data-person="%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%98%D0%BB%D1%8C%D1%8F" data-event="%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D1%83%D1%87%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%E2%80%94%20%D0%9F%D0%BE%D0%B5%D1%85%D0%B0%D0%BB%D0%B8%21%20%D0%A1%D0%BB%D0%B0%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4" }
+-   [![Диплом · 2026 год · без точной даты](../content/achievements/students/diplomas/14_2026-undated.webp)](../content/achievements/students/diplomas/14_2026-undated.webp){ data-name="14_2026-undated" data-year="2026" data-person="%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%98%D0%BB%D1%8C%D1%8F%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87" data-event="%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D1%83%D1%87%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%E2%80%94%20%D0%9F%D0%BE%D0%B5%D1%85%D0%B0%D0%BB%D0%B8%21%20%D0%A1%D0%BB%D0%B0%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4" }
 
     **Диплом**
 
@@ -102,7 +104,7 @@
 
     2025 год · без точной даты
 
--   [![Диплом · 2025 год · без точной даты](../content/achievements/students/diplomas/04_2025-undated.webp)](../content/achievements/students/diplomas/04_2025-undated.webp){ data-name="04_2025-undated" data-year="2025" data-person="%D0%A1%D0%BF%D0%B8%D0%B2%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80" data-event="%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D1%83%D1%87%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%E2%80%94%20%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B8%D0%B3%D1%80%D1%8B" }
+-   [![Диплом · 2025 год · без точной даты](../content/achievements/students/diplomas/04_2025-undated.webp)](../content/achievements/students/diplomas/04_2025-undated.webp){ data-name="04_2025-undated" data-year="2025" data-person="%D0%A1%D0%BF%D0%B8%D0%B2%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%BE%D0%B2%D0%B8%D1%87" data-event="%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D1%83%D1%87%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%E2%80%94%20%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B8%D0%B3%D1%80%D1%8B" }
 
     **Диплом**
 
@@ -174,7 +176,7 @@
 
     16.11.2026
 
--   [![Сертификат · 06.10.2026](../content/achievements/students/certificates/21_2026-10-06.webp)](../content/achievements/students/certificates/21_2026-10-06.webp){ data-name="21_2026-10-06" data-year="2026" data-date="2026-10-06" data-academic="2026%E2%80%932027" data-person="%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%98%D0%BB%D1%8C%D1%8F" data-event="%D0%92%D1%81%D0%B5%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D0%B0%20%D0%BF%D0%BE%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%BC%D1%83%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D1%83%202026" }
+-   [![Сертификат · 06.10.2026](../content/achievements/students/certificates/21_2026-10-06.webp)](../content/achievements/students/certificates/21_2026-10-06.webp){ data-name="21_2026-10-06" data-year="2026" data-date="2026-10-06" data-academic="2026%E2%80%932027" data-person="%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%98%D0%BB%D1%8C%D1%8F%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87" data-event="%D0%92%D1%81%D0%B5%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D0%B0%20%D0%BF%D0%BE%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%BC%D1%83%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D1%83%202026" }
 
     **Сертификат**
 

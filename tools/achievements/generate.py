@@ -111,10 +111,17 @@ def render_page(group: str, title: str, description: str, metadata: Metadata) ->
             sections.append(render_card(item, issued, singular, metadata.get(key, {})))
         sections.append("</div>\n")
 
+    notice = (
+        "**Примечание:** все дипломы, сертификаты и другие документы, представленные в данном разделе, опубликованы с согласия лиц, указанных в них. Материалы размещены в информационных целях для демонстрации достижений студентов. По вопросам размещения или удаления документов можно обратиться через обратную связь.\n\n"
+        if group == "students"
+        else ""
+    )
+
     intro = (
         "<!-- Страница создаётся скриптом tools/achievements/generate.py. -->\n\n"
         f'# {title}\n\n<div class="portfolio-lead" markdown="1">\n\n'
         f"{description} Нажмите на документ, чтобы открыть оригинал.\n\n"
+        f"{notice}"
         "</div>\n"
     )
     if not sections:
