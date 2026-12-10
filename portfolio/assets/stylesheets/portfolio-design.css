@@ -184,7 +184,7 @@
   border-radius: 50%;
   pointer-events: none;
 }
-.portfolio-orbit--outer { inset: 3%; border-style: dashed; animation: portfolio-spin 32s linear infinite; }
+.portfolio-orbit--outer { inset: 3%; border-style: dashed; animation: portfolio-spin 4.7s ease-out; }
 .portfolio-orbit--inner { inset: 13%; }
 .portfolio-orbit--outer::before, .portfolio-orbit--inner::before {
   content: ""; position: absolute; width: .45rem; height: .45rem;
@@ -199,15 +199,15 @@
   border-radius: .55rem; background: #f6f7ff; color: #303b88;
   font-size: .65rem; font-weight: 700; white-space: nowrap;
   box-shadow: 0 .5rem 1.5rem rgba(18, 18, 60, .25);
-  animation: portfolio-float 6s ease-in-out infinite;
+  animation: portfolio-float 4.7s ease-in-out;
 }
 .portfolio-float span {
   display: grid; place-items: center; min-width: 1.2rem; height: 1.2rem;
   border-radius: .3rem; background: #e3e7ff; font-size: .75rem;
 }
 .portfolio-float--code { top: 12%; left: 0; }
-.portfolio-float--learn { right: 0; bottom: 22%; animation-delay: -2s; }
-.portfolio-float--project { left: 3%; bottom: 6%; animation-delay: -4s; }
+.portfolio-float--learn { right: 0; bottom: 22%; animation-delay: -.8s; }
+.portfolio-float--project { left: 3%; bottom: 6%; animation-delay: -1.5s; }
 .portfolio-home-body { max-width: 62rem; padding: 0 clamp(1rem, 4vw, 3rem) 3rem; margin: auto; }
 .md-typeset .portfolio-home-body .portfolio-facts { position: relative; z-index: 1; margin-top: -1.25rem; }
 .md-typeset .portfolio-home-body .portfolio-facts > ul { gap: .7rem; }
@@ -246,7 +246,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes portfolio-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-.38rem); } }
-@keyframes portfolio-spin { to { transform: rotate(360deg); } }
+@keyframes portfolio-spin { from { transform: rotate(-35deg); } to { transform: rotate(0); } }
 
 /* Accessible native dialog. Original file remains available as a normal link. */
 .portfolio-lightbox {
