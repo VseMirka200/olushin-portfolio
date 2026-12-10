@@ -14,19 +14,22 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: blue
-      accent: blue
+      primary: indigo
+      accent: indigo
       toggle:
         icon: material/weather-night
         name: Включить тёмную тему
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: blue
+      primary: indigo
       accent: light-blue
       toggle:
         icon: material/weather-sunny
         name: Включить светлую тему
   features:
+    - navigation.tabs
+    - navigation.instant
+    - navigation.instant.progress
     - navigation.sections
     - navigation.top
     - navigation.footer
@@ -35,10 +38,12 @@ theme:
 
 extra_css:
   - assets/stylesheets/portfolio.css
+  - assets/stylesheets/portfolio-design.css
 
 extra_javascript:
   - assets/javascripts/achievement-filters.js
   - assets/javascripts/portfolio-columns.js
+  - assets/javascripts/portfolio-motion.js
 
 plugins:
   - search:

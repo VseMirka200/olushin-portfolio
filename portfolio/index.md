@@ -1,34 +1,46 @@
 ---
 title: Главная
 hide:
+  - navigation
   - toc
 ---
 
-# Олюшин Владислав Викторович
-
-<div class="portfolio-hero" markdown="1">
-<div class="portfolio-portrait" markdown="1">
-
-![Фото преподавателя](assets/img/portrait.jpg)
-
-</div>
+<div class="portfolio-home" markdown="1">
+<section class="portfolio-hero" markdown="1">
+<div class="portfolio-hero-inner" markdown="1">
 <div class="portfolio-intro" markdown="1">
 
-<span class="portfolio-eyebrow">Педагогическое портфолио</span>
+<span class="portfolio-eyebrow">Педагогическое портфолио · ИТ и образование</span>
+
+# Олюшин Владислав Викторович
 
 **Преподаватель специальных дисциплин**
 
 Информационные системы и программирование
 
-[КГБПОУ «Яровской политехнический техникум»](https://yar-politeh.edu22.info/)
-
 В работе уделяю особое внимание практическим навыкам программирования, информационным системам и подготовке студентов к реальным профессиональным задачам в сфере IT.
+
+[КГБПОУ «Яровской политехнический техникум»](https://yar-politeh.edu22.info/){ .portfolio-institution }
 
 [Работы студентов](student-works.md){ .md-button .md-button--primary } [Связаться](mailto:vladislav-olyushin@mail.ru){ .md-button }
 
 </div>
-</div>
+<div class="portfolio-hero-visual" markdown="1">
+<div class="portfolio-portrait" markdown="1">
 
+![Фото преподавателя](assets/img/portrait.jpg)
+
+</div>
+<div class="portfolio-orbit portfolio-orbit--outer" aria-hidden="true"></div>
+<div class="portfolio-orbit portfolio-orbit--inner" aria-hidden="true"></div>
+<div class="portfolio-float portfolio-float--code" aria-hidden="true"><span>&lt;/&gt;</span> Код и практика</div>
+<div class="portfolio-float portfolio-float--learn" aria-hidden="true"><span>✦</span> Образование</div>
+<div class="portfolio-float portfolio-float--project" aria-hidden="true"><span>↗</span> Проекты</div>
+</div>
+</div>
+</section>
+
+<div class="portfolio-home-body" markdown="1">
 <div class="portfolio-facts" markdown="1">
 
 -   **Славгород**
@@ -45,7 +57,11 @@ hide:
 
 </div>
 
+<span class="portfolio-eyebrow portfolio-section-label">01 / Навигация</span>
+
 ## Разделы портфолио
+
+Образование, профессиональный путь, результаты работы и материалы для студентов.
 
 <div class="grid cards portfolio-nav" markdown="1">
 
@@ -87,9 +103,11 @@ hide:
 
 </div>
 
+<span class="portfolio-eyebrow portfolio-section-label">02 / Контакты</span>
+
 ## Место работы и контакты
 
-<div class="portfolio-panel" markdown="1">
+<div class="portfolio-panel portfolio-contact" markdown="1">
 
 **[КГБПОУ «Яровской политехнический техникум»](https://yar-politeh.edu22.info/)**
 
@@ -101,4 +119,6 @@ hide:
 
 [Открыть на карте](https://yandex.ru/maps/?ll=78.564672%2C52.915145&z=18){ .md-button }
 
+</div>
+</div>
 </div>
