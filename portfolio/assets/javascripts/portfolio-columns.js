@@ -89,7 +89,9 @@
     // Один переключатель управляет всеми сетками текущей страницы.
     const first = grids[0].matches(".portfolio-facts > ul") ? grids[0].parentElement : grids[0];
     const filters = article.querySelector(".achievement-filters");
+    const homeNavigation = article.querySelector(".portfolio-home .portfolio-nav");
     if (filters) filters.after(control);
+    else if (homeNavigation) homeNavigation.before(control);
     else first.before(control);
 
     const update = () => {
