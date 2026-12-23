@@ -62,21 +62,13 @@
     const toolbar = node("div", "portfolio-lightbox-toolbar");
     const title = node("h2", "");
     title.id = "portfolio-lightbox-title";
-    const close = node("button", "portfolio-lightbox-close", "×");
+    const close = node("button", "portfolio-lightbox-close");
     close.type = "button";
     close.setAttribute("aria-label", "Закрыть просмотр");
-    const actions = node("div", "portfolio-lightbox-actions");
-    const directLink = node("a", "md-button", "Ссылка на просмотр");
-    const original = node("a", "md-button", "Открыть оригинал");
-    for (const link of [directLink, original]) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
     const image = node("img", "portfolio-lightbox-image");
     const frame = node("iframe", "portfolio-lightbox-pdf");
     toolbar.append(title, close);
-    actions.append(directLink, original);
-    dialog.append(toolbar, actions, image, frame);
+    dialog.append(toolbar, image, frame);
     article.append(dialog);
 
     let active;
@@ -101,12 +93,10 @@
       frame.title = entry.title;
       image.hidden = entry.pdf;
       frame.hidden = !entry.pdf;
-      original.href = entry.file.href;
-      directLink.href = previewUrl(entry.id);
       if (entry.pdf) frame.src = entry.file.href;
       else image.src = entry.file.href;
       dialog.showModal();
-      if (!localFile) history.replaceState(history.state, "", directLink.href);
+      if (!localFile) history.replaceState(history.state, "", previewUrl(entry.id));
       close.focus();
     };
     const onClick = (event) => {
