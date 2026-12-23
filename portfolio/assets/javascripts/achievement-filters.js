@@ -29,7 +29,8 @@
 
   function yearOptions(cards, field, allLabel, unknownLabel) {
     const years = [...new Set(cards.map((card) => card[field]).filter(Boolean))].sort().reverse();
-    return [["", allLabel], ...years.map((year) => [year, year]), ["unknown", unknownLabel]];
+    const unknown = cards.some((card) => !card[field]) ? [["unknown", unknownLabel]] : [];
+    return [["", allLabel], ...years.map((year) => [year, year]), ...unknown];
   }
 
   function field(label, control) {
@@ -52,10 +53,10 @@
     }
     if (event) description.append(element("span", {}, event));
 
-    // У изображения дата находится в последнем абзаце, у PDF она входит в текст ссылки.
+    // У изображения в конце указана дата, у PDF в конце находится кнопка.
     const paragraphs = card.querySelectorAll(":scope > p");
-    const date = paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
-    card.insertBefore(description, date);
+    const lastParagraph = paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
+    card.insertBefore(description, lastParagraph);
   }
 
   function readGroup(gallery) {
@@ -142,19 +143,24 @@
     );
     const grid = element("div", {class: "achievement-filter-grid"});
     grid.append(
-      field("Категория", category),
-      field(materials ? "Год" : "Год выдачи", year),
-      ...(!materials || all.some((card) => card.academic) ? [field("Учебный год", academic)] : []),
-      ...(!materials || all.some((card) => card.date) ? [
-        field("Точная дата", dateType),
-        field("С даты", from),
-        field("По дату", to),
-      ] : []),
+      ...(category.options.length > 2 ? [field("Категория", category)] : []),
+      ...(year.options.length > 2 ? [field(materials ? "Год" : "Год выдачи", year)] : []),
+    );
+    const datedCount = all.filter((card) => card.date).length;
+    const advanced = element("details", {class: "achievement-filter-advanced"});
+    const advancedGrid = element("div", {class: "achievement-filter-grid"});
+    advancedGrid.append(
+      ...(academic.options.length > 2 ? [field("Учебный год", academic)] : []),
+      ...(datedCount > 0 && datedCount < all.length ? [field("Точная дата", dateType)] : []),
+      ...(datedCount > 0 ? [field("С даты", from), field("По дату", to)] : []),
       field("Сортировка", sort),
     );
+    advanced.append(element("summary", {}, "Фильтры и сортировка"), advancedGrid);
     const footer = element("div", {class: "achievement-filter-footer"});
     footer.append(status, reset);
-    form.append(field(materials ? "Поиск по материалам" : "Поиск по наградам", search), grid, footer);
+    form.append(field(materials ? "Поиск по материалам" : "Поиск по наградам", search));
+    if (grid.childElementCount) form.append(grid);
+    form.append(advanced, footer);
 
     const facts = article.querySelector(".portfolio-facts");
     if (facts) facts.after(form, empty);

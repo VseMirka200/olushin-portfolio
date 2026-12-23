@@ -13,15 +13,3 @@ percent-encoding = "2"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-
-[[bin]]
-name = "generate-achievements"
-path = "achievements/generate.rs"
-
-[[bin]]
-name = "verify-published"
-path = "verify-published.rs"
-
-[[bin]]
-name = "build-site"
-path = "site/main.rs"

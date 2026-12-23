@@ -68,6 +68,7 @@ img { height: auto; max-width: 100%; }
 }
 .site-submenu a { display: block; padding: .22rem 0; }
 .site-submenu a[aria-current] { font-weight: 700; }
+.site-tabs > li:last-child .site-submenu ul { inset-inline-start: auto; inset-inline-end: 0; }
 .md-main { flex: 1; }
 .md-main__inner {
   display: flex;
@@ -89,8 +90,8 @@ img { height: auto; max-width: 100%; }
 .md-typeset :is(h1, h2, h3):hover .headerlink, .md-typeset .headerlink:focus { opacity: 1; }
 .md-typeset table { border-collapse: collapse; }
 .md-typeset td, .md-typeset th { border: 1px solid var(--md-default-fg-color--lightest); padding: .3rem .5rem; }
-.site-toc { flex: 0 0 10rem; padding-inline-end: 1rem; position: sticky; top: 1rem; font-size: .72rem; }
-.site-toc p { font-weight: 650; margin: 0; }
+.site-toc { order: 1; flex: 0 0 10rem; padding-inline-end: 1rem; position: sticky; top: 1rem; font-size: .72rem; }
+.site-toc summary { cursor: pointer; font-weight: 650; }
 .site-toc ul { padding: 0; margin: .35rem 0; }
 .site-toc li + li { margin-top: .28rem; }
 .site-footer { background: var(--md-code-bg-color); color: var(--md-default-fg-color--light); font-size: .7rem; }
@@ -118,12 +119,30 @@ img { height: auto; max-width: 100%; }
 .site-search small { display: block; color: var(--md-default-fg-color--light); }
 
 @media (max-width: 50rem) {
-  .site-toc { display: none; }
+  .md-main__inner { display: block; }
+  .md-main__inner:has(.site-toc) { display: flex; flex-direction: column; gap: .7rem; }
+  .md-main__inner:has(.site-toc) .md-content { width: 100%; }
+  .site-toc {
+    order: -1;
+    flex: none;
+    position: static;
+    width: calc(100% - 2 * clamp(.75rem, 3vw, 1.15rem));
+    margin-inline: auto;
+    padding: .2rem .55rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: .35rem;
+  }
+  .site-toc summary, .site-toc a { min-height: 44px; align-content: center; }
+  .site-toc a { display: block; }
 }
 @media (max-width: 29rem) {
   .site-header { min-height: 2.25rem; }
   .site-brand { font-size: .7rem; }
   .site-actions { gap: .25rem; }
-  .site-repository { display: none; }
   .site-tabs { gap: 0 .65rem; }
+}
+
+@media (pointer: coarse) {
+  .site-actions button, .site-submenu a, .md-tabs__link, .site-search button { min-height: 44px; align-content: center; }
+  .site-actions button, .site-search button { min-width: 44px; }
 }

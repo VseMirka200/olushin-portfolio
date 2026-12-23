@@ -28,7 +28,7 @@ hide:
 <div class="portfolio-hero-visual" markdown="1">
 <div class="portfolio-portrait" markdown="1">
 
-![Фото преподавателя](assets/img/portrait.jpg)
+![Фото преподавателя](../assets/img/portrait.jpg)
 
 </div>
 <div class="portfolio-orbit portfolio-orbit--outer" aria-hidden="true"></div>
@@ -57,53 +57,36 @@ hide:
 
 </div>
 
-<span class="portfolio-eyebrow portfolio-section-label">01 / Навигация</span>
-
 ## Разделы портфолио
-
-Образование, профессиональный путь, результаты работы и материалы для студентов.
 
 <div class="grid cards portfolio-nav" markdown="1">
 
--   <span class="portfolio-eyebrow">01 / Образование</span>
-
-    **[Образование](education.md)**
+-   **[Образование](education.md)**
 
     Дипломы, переподготовка и повышение квалификации.
 
--   <span class="portfolio-eyebrow">02 / Карьера</span>
-
-    **[Опыт работы](work-experience.md)**
+-   **[Опыт работы](work-experience.md)**
 
     Профессиональная деятельность и места работы.
 
--   <span class="portfolio-eyebrow">03 / Преподаватель</span>
-
-    **[Достижения преподавателя](achievements/teacher.md)**
+-   **[Достижения преподавателя](achievements/teacher.md)**
 
     Дипломы, сертификаты и благодарности.
 
--   <span class="portfolio-eyebrow">04 / Студенты</span>
-
-    **[Достижения студентов](achievements/students.md)**
+-   **[Достижения студентов](achievements/students.md)**
 
     Результаты участия в конкурсах и проектах.
 
--   <span class="portfolio-eyebrow">05 / Практика</span>
-
-    **[Работы студентов](student-works.md)**
+-   **[Работы студентов](student-works.md)**
 
     Учебные проекты, документы и архивы.
 
--   <span class="portfolio-eyebrow">06 / Материалы</span>
+-   **Учебные и методические материалы**
 
-    **Учебные и методические материалы**
-
-    [Преподавателя](materials/teacher.md) · [Студентов](materials/students.md)
+    [Преподавателя](materials/teacher.md){ .portfolio-material-link }
+    [Студентов](materials/students.md){ .portfolio-material-link }
 
 </div>
-
-<span class="portfolio-eyebrow portfolio-section-label">02 / Контакты</span>
 
 ## Место работы и контакты
 

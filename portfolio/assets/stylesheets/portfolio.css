@@ -22,22 +22,15 @@
   font-weight: 650;
   letter-spacing: -.015em;
 }
-.md-typeset .md-button {
-  border-radius: .45rem;
-  padding: .45em .8em;
-  font-size: .76rem;
-  line-height: 1.5;
-}
 .md-typeset a:focus-visible {
   outline: 2px solid var(--portfolio-accent);
   outline-offset: 3px;
 }
 .md-typeset .portfolio-hero,
-.md-typeset .portfolio-panel,
 .md-typeset .portfolio-lead {
   border: 1px solid var(--portfolio-border);
   border-radius: var(--portfolio-radius);
-  padding: clamp(.8rem, 3vw, 1.25rem);
+  padding: clamp(.65rem, 2vw, .9rem);
 }
 .md-typeset .portfolio-hero {
   display: grid;
@@ -80,7 +73,7 @@
 .md-typeset .portfolio-lead {
   background: var(--portfolio-tint);
   border-inline-start: .2rem solid var(--portfolio-accent);
-  margin-bottom: 1.2rem;
+  margin-bottom: .95rem;
 }
 .md-typeset .portfolio-facts > ul {
   display: grid;
@@ -88,15 +81,7 @@
   gap: .6rem;
   list-style: none;
   padding: 0;
-  margin: 0 0 1.25rem;
-}
-.md-typeset .portfolio-facts > ul > li {
-  margin: 0;
-  padding: .75rem;
-  border: 1px solid var(--portfolio-border);
-  background: var(--portfolio-tint);
-  border-radius: .55rem;
-  color: var(--md-default-fg-color--light);
+  margin: 0 0 1rem;
 }
 .md-typeset .portfolio-facts > ul > li p {
   margin: 0;
@@ -106,40 +91,39 @@
   font-size: 1rem;
   color: var(--md-default-fg-color);
 }
-.md-typeset .portfolio-two-column,
-.md-typeset .portfolio-projects {
+.md-typeset :is(.portfolio-two-column, .portfolio-projects, .portfolio-nav, .portfolio-gallery) {
+  --portfolio-card-columns: 3;
+  --portfolio-card-min: 230px;
+  --portfolio-card-gap: clamp(.55rem, 1.4vw, .75rem);
+  --portfolio-card-repeat: auto-fit;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: .75rem;
-  align-items: stretch;
+  grid-template-columns: repeat(var(--portfolio-card-repeat), minmax(min(100%, max(
+    var(--portfolio-card-min),
+    calc((100% - (var(--portfolio-card-columns) - 1) * var(--portfolio-card-gap)) / var(--portfolio-card-columns))
+  )), 1fr));
+  gap: var(--portfolio-card-gap);
 }
-/* До трёх студенческих проектов в ряд, в зависимости от ширины контента. */
+.md-typeset .portfolio-projects,
+.md-typeset .portfolio-two-column,
+.md-typeset .portfolio-gallery.grid.cards[data-kind="materials"] {
+  --portfolio-card-columns: 2;
+}
 .md-typeset .portfolio-projects {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, calc((100% - 1.2rem) / 3))), 1fr));
-  gap: .6rem;
+  --portfolio-card-min: 265px;
 }
-.md-typeset .portfolio-projects > .portfolio-project {
-  min-width: 0;
-  padding: .75rem;
-  font-size: .75rem;
-  overflow-wrap: anywhere;
+.md-typeset .portfolio-gallery.grid.cards:not([data-kind="materials"]) {
+  --portfolio-card-repeat: auto-fill;
 }
-.md-typeset .portfolio-projects .portfolio-project h2 {
-  font-size: .9rem;
+.md-typeset :is(.portfolio-gallery, .portfolio-nav).grid.cards > ul {
+  display: contents;
 }
-.md-typeset .portfolio-projects .portfolio-project > p {
-  margin-block: .55em;
+.md-typeset .portfolio-project {
+  font-size: .78rem;
 }
-.md-typeset .portfolio-projects .portfolio-project > p:last-child {
-  margin-top: auto;
-  margin-bottom: 0;
-}
-.md-typeset .portfolio-projects .portfolio-project .md-button {
-  max-width: 100%;
-  font-size: .7rem;
+.md-typeset :is(.portfolio-project, .portfolio-credential, .portfolio-career) > p {
+  margin-block: .5em;
 }
 .md-typeset .portfolio-panel {
-  background: var(--md-default-bg-color);
   margin: .7rem 0;
 }
 .md-typeset .portfolio-two-column > .portfolio-panel,
@@ -147,43 +131,26 @@
   margin: 0;
 }
 .md-typeset .portfolio-credential,
-.md-typeset .portfolio-project {
+.md-typeset .portfolio-project,
+.md-typeset .portfolio-gallery.grid.cards > ul > li {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
 }
-.md-typeset .portfolio-credential > p:last-child,
-.md-typeset .portfolio-project > p:last-child {
+.md-typeset :is(.portfolio-credential, .portfolio-project, .portfolio-gallery li) > p:last-child {
   margin-top: auto;
-  padding-top: .35rem;
+  margin-bottom: 0;
+  padding-top: .4rem;
+}
+.md-typeset :is(.portfolio-credential, .portfolio-project, .portfolio-gallery li) > p:has(> .md-button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
 }
 .md-typeset .portfolio-project h2 {
-  font-size: 1rem;
-  margin: .15rem 0 .45rem;
-}
-.md-typeset .portfolio-project .md-button,
-.md-typeset .portfolio-intro .md-button {
-  margin: .15rem .1rem .15rem 0;
+  font-size: 1.05rem;
+  margin: 0 0 .45rem;
 }
 
-/* Карточки навигации и галерей используют одинаковые эффекты наведения. */
-.md-typeset .portfolio-nav.grid.cards > ul > li,
-.md-typeset .portfolio-gallery.grid.cards > ul > li {
-  transition: border-color .15s ease, background-color .15s ease;
-}
-.md-typeset .portfolio-nav.grid.cards > ul > li {
-  border-radius: var(--portfolio-radius);
-  padding: .9rem;
-}
-.md-typeset .portfolio-nav.grid.cards > ul > li:hover,
-.md-typeset .portfolio-gallery.grid.cards > ul > li:hover {
-  border-color: var(--portfolio-accent);
-  background: var(--portfolio-tint);
-  box-shadow: none;
-}
-.md-typeset .portfolio-nav strong a {
-  font-size: .96rem;
-}
 .md-typeset .portfolio-timeline {
   border-inline-start: 2px solid var(--portfolio-border);
   padding-inline-start: 1rem;
@@ -207,26 +174,7 @@
 .md-typeset .portfolio-career strong {
   font-size: 1rem;
 }
-/* Material размещает карточки в сетке внешнего div; ul использует display: contents. */
-.md-typeset .portfolio-gallery.grid.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.5rem, calc((100% - 1.2rem) / 3))), 1fr));
-  gap: .6rem;
-}
-.md-typeset .portfolio-gallery.grid.cards > ul {
-  display: contents;
-}
-@media (max-width: 600px) {
-  .md-typeset .portfolio-gallery.grid.cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.md-typeset .portfolio-gallery.grid.cards > ul > li {
-  border-radius: .55rem;
-  padding: .55rem;
-  min-width: 0;
-  overflow: hidden;
-}
+.md-typeset .portfolio-gallery a:has(> img) { display: block; }
 .md-typeset .portfolio-gallery img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -237,14 +185,13 @@
 }
 .md-typeset .portfolio-gallery li > p {
   margin: .4rem 0;
-  font-size: .72rem;
+  font-size: .76rem;
 }
 .md-typeset .portfolio-gallery li > p:first-child {
   margin-top: 0;
 }
-.md-typeset .portfolio-gallery li > p:last-child {
-  margin-bottom: 0;
-  color: var(--md-default-fg-color--light);
+.md-typeset .portfolio-gallery li > p:first-child > strong {
+  font-size: .95rem;
 }
 @media (max-width: 600px) {
   .md-typeset .portfolio-hero {
@@ -254,21 +201,12 @@
   .md-typeset .portfolio-portrait {
     max-width: 8.5rem;
   }
-  .md-typeset .portfolio-projects, .md-typeset .portfolio-two-column {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .md-typeset .portfolio-nav.grid.cards > ul > li,
-  .md-typeset .portfolio-gallery.grid.cards > ul > li {
-    transition: none;
-  }
 }
 
 /* Элементы управления галереей, которые добавляет JavaScript. */
 .md-typeset .achievement-filters {
-  margin: 1rem 0 1.4rem;
-  padding: .95rem;
+  margin: .85rem 0 1rem;
+  padding: var(--portfolio-card-padding);
   border: 1px solid var(--portfolio-border);
   border-radius: var(--portfolio-radius);
   background: var(--portfolio-tint);
@@ -311,16 +249,30 @@
 .md-typeset .achievement-filter-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: .65rem;
-  margin-top: .8rem;
+  gap: .5rem;
+  margin-top: .55rem;
+}
+.md-typeset .achievement-filter-advanced {
+  margin-top: .45rem;
+}
+.md-typeset .achievement-filter-advanced summary {
+  width: fit-content;
+  color: var(--portfolio-accent);
+  cursor: pointer;
+  font-size: .74rem;
+  font-weight: 650;
+  padding-block: .3rem;
+}
+@media (pointer: coarse) {
+  .md-typeset .achievement-filter-advanced summary { min-height: 44px; align-content: center; }
 }
 .md-typeset .achievement-filter-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .6rem;
-  margin-top: .8rem;
+  gap: .5rem;
+  margin-top: .55rem;
 }
 .md-typeset .achievement-status {
   font-size: .74rem;
@@ -347,83 +299,4 @@
 }
 .md-typeset .achievement-description span {
   color: var(--md-default-fg-color--light);
-}
-
-/* Компактный переключатель столбцов без поясняющего текста. */
-.md-typeset .portfolio-column-control {
-  display: flex;
-  justify-content: flex-end;
-  margin: 0 0 .85rem;
-}
-.md-typeset .portfolio-column-options {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .15rem;
-  padding: .18rem;
-  max-width: 100%;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: .6rem;
-  background-color: var(--md-default-bg-color);
-}
-.md-typeset .portfolio-column-button {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .3rem;
-  min-height: 1.8rem;
-  min-width: 1.8rem;
-  padding: .2rem .48rem;
-  border: 1px solid transparent;
-  border-radius: .38rem;
-  background: transparent;
-  color: var(--md-default-fg-color);
-  font: inherit;
-  font-size: .68rem;
-  font-weight: 600;
-  line-height: 1.4;
-  cursor: pointer;
-}
-.md-typeset .portfolio-column-button:hover {
-  background: var(--portfolio-tint);
-  color: var(--portfolio-accent);
-}
-.md-typeset .portfolio-column-button[aria-pressed="true"] {
-  border-color: var(--portfolio-accent);
-  background: var(--portfolio-tint);
-  color: var(--portfolio-accent);
-}
-.md-typeset .portfolio-column-button:focus-visible {
-  outline: 2px solid var(--portfolio-accent);
-  outline-offset: 2px;
-}
-.md-typeset .portfolio-column-icon {
-  display: inline-flex;
-  width: .8rem;
-  height: .65rem;
-  gap: .08rem;
-  align-items: stretch;
-}
-.md-typeset .portfolio-column-icon > span {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid currentColor;
-  border-radius: .07rem;
-}
-.md-typeset .portfolio-nav.grid.cards {
-  display: grid;
-}
-.md-typeset .portfolio-nav.grid.cards > ul {
-  display: contents;
-}
-.md-typeset .portfolio-nav.grid.cards > ul > li,
-.md-typeset .portfolio-two-column > .portfolio-panel,
-.md-typeset .portfolio-facts > ul > li {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.md-typeset .portfolio-two-column .md-button {
-  max-width: 100%;
-  overflow-wrap: anywhere;
 }

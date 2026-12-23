@@ -10,9 +10,7 @@
 
 <div class="portfolio-panel portfolio-project" markdown="1">
 
-<span class="portfolio-eyebrow">Проект 01</span>
-
-## «Поехали! Славгород» — расписание транспорта
+## Мобильное ПО «Поехали! Славгород»
 
 Независимое Android-приложение с расписанием городских и пригородных маршрутов Славгорода и Ярового. Помогает найти маршрут или остановку, проверить ближайшее отправление и узнать об изменениях в расписании.
 
@@ -20,13 +18,11 @@
 Баранов Илья Павлович;  
 Олюшин Владислав Викторович
 
-[Открыть PDF](content/students-work/lets_go_slavgorod.pdf){ .md-button } [Открыть сайт проекта](https://vsemirka200.github.io/lets-go-slavgorod/){ .md-button } [Открыть проект](https://github.com/VseMirka200/lets-go-slavgorod){ .md-button }
+[Открыть сайт проекта](https://vsemirka200.github.io/lets-go-slavgorod/){ .md-button }
 
 </div>
 
 <div class="portfolio-panel portfolio-project" markdown="1">
-
-<span class="portfolio-eyebrow">Проект 02</span>
 
 ## Разработка ПО «Мультифора»
 
@@ -37,13 +33,11 @@
 Сажнева Анна Владимировна;  
 Олюшин Владислав Викторович
 
-[Открыть PDF](content/students-work/multifora.pdf){ .md-button } [Открыть сайт проекта](https://vsemirka200.github.io/multifora/){ .md-button } [Открыть проект](https://github.com/VseMirka200/multifora){ .md-button }
+[Открыть сайт проекта](https://vsemirka200.github.io/multifora/){ .md-button }
 
 </div>
 
 <div class="portfolio-panel portfolio-project" markdown="1">
-
-<span class="portfolio-eyebrow">Проект 03</span>
 
 ## Разработка веб-сайта бара «Прибой»
 
@@ -52,13 +46,11 @@
 **Автор:**  
 Комаров Сергей Николаевич
 
-[Открыть PDF](content/students-work/bar_priboy/bar_priboy.pdf){ .md-button } [Скачать проект](content/students-work/bar_priboy/bar_priboy.zip){ .md-button }
+[Открыть документ](../content/students-work/bar_priboy/bar_priboy.pdf){ .md-button } [Скачать проект](../content/students-work/bar_priboy/bar_priboy.zip){ .md-button }
 
 </div>
 
 <div class="portfolio-panel portfolio-project" markdown="1">
-
-<span class="portfolio-eyebrow">Проект 04</span>
 
 ## Разработка веб-сайта по продаже комплектующих
 
@@ -67,7 +59,7 @@
 **Автор:**  
 Осипов Егор Романович
 
-[Открыть PDF](content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.pdf){ .md-button } [Скачать проект](content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.zip){ .md-button }
+[Открыть документ](../content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.pdf){ .md-button } [Скачать проект](../content/students-work/website_for_selling_components/development_of_a_website_for_selling_components.zip){ .md-button }
 
 </div>
 

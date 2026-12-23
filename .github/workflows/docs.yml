@@ -10,29 +10,46 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    name: Проверки и сборка (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: rustup toolchain install stable --profile minimal
-      - name: Проверить генератор сайта
-        run: cargo +stable test --locked --manifest-path tools/Cargo.toml
-      - name: Проверить актуальность галерей
+      - name: Подготовить Rust, rustfmt и Clippy
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - name: Проверить форматирование Rust
+        run: cargo +stable fmt --manifest-path tools/Cargo.toml -- --check
+      - name: Проверить Rust с Clippy
+        run: cargo +stable clippy --locked --manifest-path tools/Cargo.toml --all-targets -- -D warnings
+      - name: Проверить синтаксис JavaScript
+        if: runner.os == 'Linux'
+        shell: bash
         run: |
-          cargo +stable run --locked --manifest-path tools/Cargo.toml --bin generate-achievements
-          git diff --exit-code -- portfolio/achievements
-      - name: Собрать сайт
-        run: cargo +stable run --locked --manifest-path tools/Cargo.toml --bin build-site
-      - name: Проверить опубликованные материалы
-        run: cargo +stable run --locked --manifest-path tools/Cargo.toml --bin verify-published
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+          for script in portfolio/assets/javascripts/*.js; do
+            node --check "$script"
+          done
+      - name: Запустить тесты Rust
+        run: cargo +stable test --locked --manifest-path tools/Cargo.toml
+      - name: Проверить галереи, собрать сайт и сверить документы
+        run: cargo +stable run --locked --manifest-path tools/Cargo.toml -- check
+      - name: Подготовить артефакт GitHub Pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: runner.os == 'Linux' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site
   deploy:
+    name: Публикация на GitHub Pages
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
@@ -46,5 +63,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment

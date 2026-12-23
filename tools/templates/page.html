@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="{{ prefix }}assets/stylesheets/site.css">
   <link rel="stylesheet" href="{{ prefix }}assets/stylesheets/portfolio.css">
   <link rel="stylesheet" href="{{ prefix }}assets/stylesheets/portfolio-design.css">
-  <script defer src="{{ prefix }}assets/javascripts/achievement-filters.js"></script>
+  {% if gallery %}<script defer src="{{ prefix }}assets/javascripts/achievement-filters.js"></script>{% endif %}
   <script defer src="{{ prefix }}assets/javascripts/portfolio-motion.js"></script>
 </head>
 <body id="top">
@@ -24,7 +24,6 @@
       <div class="site-actions">
         <button type="button" data-open-search hidden>Поиск</button>
         <button type="button" data-toggle-theme aria-label="Изменить цветовую тему" hidden>◐</button>
-        <a class="site-repository" href="{{ repository }}" aria-label="Репозиторий на GitHub">GitHub</a>
       </div>
     </div>
     <nav class="md-tabs" aria-label="Разделы портфолио">
@@ -50,21 +49,23 @@
   </header>
   <main id="main" class="md-main">
     <div class="md-main__inner">
+      {% if headings and not home %}
+      <aside class="site-toc" aria-labelledby="toc-title">
+        <details open>
+          <summary id="toc-title">На этой странице</summary>
+          <ul>
+            {% for heading in headings %}<li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}
+          </ul>
+        </details>
+      </aside>
+      {% endif %}
       <div class="md-content">
         <article class="md-content__inner md-typeset">{{ body | safe }}</article>
       </div>
-      {% if headings and not home %}
-      <aside class="site-toc" aria-labelledby="toc-title">
-        <p id="toc-title">На этой странице</p>
-        <ul>
-          {% for heading in headings %}<li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}
-        </ul>
-      </aside>
-      {% endif %}
     </div>
   </main>
   <footer class="site-footer">
-    <div><span>© Олюшин Владислав Викторович</span> <a href="mailto:vladislav-olyushin@mail.ru">Обратная связь</a> <a href="#top">Наверх ↑</a></div>
+    <div><span>© Олюшин Владислав Викторович</span> <a href="mailto:vladislav-olyushin@mail.ru">Обратная связь</a> <a href="{{ repository }}" aria-label="Исходный код на GitHub">Исходный код</a> <a href="#top">Наверх ↑</a></div>
   </footer>
   <dialog class="site-search" aria-labelledby="site-search-label">
     <form method="dialog"><button aria-label="Закрыть поиск">×</button></form>

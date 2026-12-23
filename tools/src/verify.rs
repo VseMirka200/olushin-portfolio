@@ -8,8 +8,10 @@ fn files_match(source: File, published: File) -> io::Result<bool> {
     if source.metadata()?.len() != published.metadata()?.len() {
         return Ok(false);
     }
-    let mut source = BufReader::new(source);
-    let mut published = BufReader::new(published);
+    buffers_match(BufReader::new(source), BufReader::new(published))
+}
+
+fn buffers_match(mut source: impl BufRead, mut published: impl BufRead) -> io::Result<bool> {
     loop {
         let expected = source.fill_buf()?;
         let actual = published.fill_buf()?;
@@ -20,12 +22,13 @@ fn files_match(source: File, published: File) -> io::Result<bool> {
         if expected[..len] != actual[..len] {
             return Ok(false);
         }
+        // Буферы могут заполниться по-разному. Продвигаем оба только на длину сравнения.
         source.consume(len);
         published.consume(len);
     }
 }
 
-fn verify_directory(source_dir: &Path, published_dir: &Path) -> Result<()> {
+pub fn verify_directory(source_dir: &Path, published_dir: &Path) -> Result<()> {
     for entry in fs::read_dir(source_dir)
         .with_context(|| format!("Не удалось прочитать {}", source_dir.display()))?
     {
@@ -56,6 +59,33 @@ fn verify_directory(source_dir: &Path, published_dir: &Path) -> Result<()> {
     Ok(())
 }
 
-fn main() -> Result<()> {
-    verify_directory(Path::new("portfolio/content"), Path::new("site/content"))
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn compares_matching_data_with_different_buffer_boundaries() -> io::Result<()> {
+        let data = b"0123456789";
+        let source = BufReader::with_capacity(3, &data[..]);
+        let published = BufReader::with_capacity(4, &data[..]);
+        assert!(
+            buffers_match(source, published)?,
+            "Содержимое совпадает при разных размерах буферов"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn rejects_changes_and_trailing_bytes_after_matching_prefixes() -> io::Result<()> {
+        let expected = b"0123456789";
+        for changed in [b"012345678X".as_slice(), b"0123456789X", b"012345678"] {
+            let source = BufReader::with_capacity(3, &expected[..]);
+            let published = BufReader::with_capacity(4, changed);
+            assert!(
+                !buffers_match(source, published)?,
+                "Нужно отклонить изменённое содержимое: {changed:?}"
+            );
+        }
+        Ok(())
+    }
 }

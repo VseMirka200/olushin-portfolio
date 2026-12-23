@@ -174,8 +174,9 @@ fn render_card(
             .map_or("", String::as_str)
     };
     let relative = format!("content/achievements/{group}/{category}/{}", award.filename);
-    let href = format!("../{}", utf8_percent_encode(&relative, PATH_ENCODING));
+    let href = format!("../../{}", utf8_percent_encode(&relative, PATH_ENCODING));
     let label = &award.issued.label;
+    // Значения кодируются перед вставкой, чтобы кавычки и пробелы не ломали атрибуты Markdown.
     let attributes = [
         ("name", award.stem),
         ("year", award.issued.year),
@@ -215,7 +216,7 @@ fn render_page(
     metadata: &Metadata,
 ) -> Result<String> {
     let mut page = format!(
-        "<!-- Страница создаётся программой tools/achievements/generate.rs. -->\n\n\
+        "<!-- Страница создаётся программой tools/src/achievements.rs. -->\n\n\
          # {title}\n\n<div class=\"portfolio-lead\" markdown=\"1\">\n\n\
          {description} Нажмите на документ, чтобы открыть оригинал.\n\n"
     );
@@ -257,11 +258,8 @@ fn render_page(
     Ok(page)
 }
 
-fn main() -> Result<()> {
-    let tools = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let portfolio = tools.join("../portfolio");
-    let metadata_path = tools.join("achievements/metadata.json");
-    let metadata_file = fs::File::open(&metadata_path)
+pub fn generate(portfolio: &Path, metadata_path: &Path, check: bool) -> Result<()> {
+    let metadata_file = fs::File::open(metadata_path)
         .with_context(|| format!("Не удалось открыть {}", metadata_path.display()))?;
     let metadata: Metadata = serde_json::from_reader(std::io::BufReader::new(metadata_file))
         .with_context(|| {
@@ -270,11 +268,13 @@ fn main() -> Result<()> {
                 metadata_path.display()
             )
         })?;
-    let target_dir = portfolio.join("achievements");
-    fs::create_dir_all(&target_dir)
-        .with_context(|| format!("Не удалось создать {}", target_dir.display()))?;
+    let target_dir = portfolio.join("pages/achievements");
+    if !check {
+        fs::create_dir_all(&target_dir)
+            .with_context(|| format!("Не удалось создать {}", target_dir.display()))?;
+    }
     for (group, title, description) in GROUPS {
-        let page = render_page(&portfolio, group, title, description, &metadata)?;
+        let page = render_page(portfolio, group, title, description, &metadata)?;
         let target = target_dir.join(format!("{group}.md"));
         match fs::read_to_string(&target) {
             Ok(existing) if existing.replace("\r\n", "\n").replace('\r', "\n") == page => continue,
@@ -285,8 +285,99 @@ fn main() -> Result<()> {
                     .with_context(|| format!("Не удалось прочитать {}", target.display()))
             }
         }
+        if check {
+            anyhow::bail!(
+                "Галерея {} требует обновления. Запустите команду galleries.",
+                target.display()
+            );
+        }
         fs::write(&target, page)
             .with_context(|| format!("Не удалось записать {}", target.display()))?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn award_dates_keep_both_filename_formats_and_the_september_boundary() {
+        let summer = parse_date("01_2026-08-31");
+        assert_eq!(summer.iso, "2026-08-31", "Дата из нового формата имени");
+        assert_eq!(
+            summer.academic_year, "2025–2026",
+            "Август завершает текущий учебный год"
+        );
+
+        let september = parse_date("01_09_2026");
+        assert_eq!(
+            september.iso, "2026-09-01",
+            "Дата из прежнего формата имени"
+        );
+        assert_eq!(
+            september.academic_year, "2026–2027",
+            "В сентябре начинается новый учебный год"
+        );
+    }
+
+    #[test]
+    fn undated_and_invalid_awards_do_not_get_an_exact_date() {
+        let undated = parse_date("01_2026-undated");
+        assert_eq!(
+            undated.sort_key(),
+            "2026",
+            "При отсутствии точной даты сортируем по году"
+        );
+        assert!(undated.iso.is_empty(), "Точная дата отсутствует");
+        assert!(
+            undated.academic_year.is_empty(),
+            "Без месяца учебный год неизвестен"
+        );
+
+        assert_eq!(
+            parse_date("01_2024-02-29").iso,
+            "2024-02-29",
+            "29 февраля допустимо в високосный год"
+        );
+        let invalid = parse_date("01_2026-02-29");
+        assert_eq!(invalid.label, "Дата не указана");
+        assert!(
+            invalid.sort_key().is_empty(),
+            "Неверная дата не влияет на сортировку"
+        );
+    }
+
+    #[test]
+    fn pdf_card_preserves_the_document_link_and_escapes_filter_values() {
+        let award = Award::from_filename("01_2026-09-01.PDF")
+            .expect("PDF с расширением в верхнем регистре поддерживается");
+        let metadata = Metadata::from([(
+            "students/diplomas/01_2026-09-01".into(),
+            HashMap::from([("event".into(), "Этап \"А\"".into())]),
+        )]);
+        let mut card = String::new();
+        render_card(
+            &mut card,
+            &award,
+            "students",
+            "diplomas",
+            "Диплом",
+            &metadata,
+        );
+
+        assert!(card.contains("[Открыть документ](../../content/achievements/students/diplomas/01_2026-09-01.PDF){ .md-button"), "Ссылка на PDF должна быть кнопкой и указывать на исходный документ");
+        assert!(
+            card.contains("data-date=\"2026-09-01\""),
+            "Дата нужна для фильтрации карточки"
+        );
+        assert!(
+            card.contains("data-event=\"%D0%AD%D1%82%D0%B0%D0%BF%20%22%D0%90%22\""),
+            "Кириллица, пробел и кавычки должны быть закодированы"
+        );
+        assert!(
+            !card.contains("data-person="),
+            "Пустые атрибуты не добавляются"
+        );
+    }
 }

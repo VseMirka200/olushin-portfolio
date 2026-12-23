@@ -2,7 +2,6 @@
   "use strict";
 
   const root = new URL("../../", document.currentScript.src);
-  const localFile = root.protocol === "file:";
   const dark = window.matchMedia("(prefers-color-scheme: dark)");
   const preferenceKey = `portfolio-theme:${root.pathname}`;
   let preference;
@@ -44,27 +43,22 @@
     let searchVersion = 0;
 
     function readIndex() {
-      if (localFile) {
-        // Браузеры ограничивают fetch для страниц, открытых с диска.
-        return new Promise((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = new URL("search/search_index.js", root);
-          script.addEventListener("load", () => {
-            const entries = window.portfolioSearchIndex;
-            script.remove();
-            if (Array.isArray(entries)) resolve(entries);
-            else reject(new Error("Индекс поиска отсутствует"));
-          });
-          script.addEventListener("error", () => {
-            script.remove();
-            reject(new Error("Не удалось загрузить индекс поиска"));
-          });
-          document.head.append(script);
+      // Обычный скрипт работает и на хостинге, и при открытии страницы с диска.
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("search/search_index.js", root);
+        script.addEventListener("load", () => {
+          const entries = window.portfolioSearchIndex;
+          delete window.portfolioSearchIndex;
+          script.remove();
+          if (Array.isArray(entries)) resolve(entries);
+          else reject(new Error("Индекс поиска отсутствует"));
         });
-      }
-      return fetch(new URL("search/search_index.json", root)).then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
+        script.addEventListener("error", () => {
+          script.remove();
+          reject(new Error("Не удалось загрузить индекс поиска"));
+        });
+        document.head.append(script);
       });
     }
 
@@ -100,9 +94,7 @@
           const item = document.createElement("li");
           const link = document.createElement("a");
           const detail = document.createElement("small");
-          const url = new URL(entry.location || "./", root);
-          if (localFile) url.pathname += "index.html";
-          link.href = url;
+          link.href = new URL(entry.location, root);
           link.textContent = entry.title;
           const summary = excerpt(entry.text, terms);
           detail.textContent = entry.page === entry.title ? summary : `${entry.page}${summary ? ` · ${summary}` : ""}`;
@@ -140,6 +132,17 @@
       try { localStorage.setItem(preferenceKey, preference); } catch { /* Тема применяется к текущей странице. */ }
     });
     dark.addEventListener("change", () => applyTheme(toggle));
+
+    const contents = document.querySelector(".site-toc details");
+    if (contents) {
+      const narrow = window.matchMedia("(max-width: 50rem)");
+      const updateContents = () => { contents.open = !narrow.matches; };
+      narrow.addEventListener("change", updateContents);
+      contents.addEventListener("click", (event) => {
+        if (narrow.matches && event.target.closest("a[href^='#']")) contents.open = false;
+      });
+      updateContents();
+    }
 
     document.addEventListener("click", (event) => {
       for (const menu of document.querySelectorAll(".site-submenu[open]")) {

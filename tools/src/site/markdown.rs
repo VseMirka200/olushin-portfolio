@@ -45,7 +45,12 @@ pub fn route(source: &str) -> String {
     }
 }
 
-fn resolve_url(url: &str, source: &str, docs: &Path, page: &mut Page) -> Result<String> {
+struct ResolvedUrl {
+    href: String,
+    archive_size: Option<u64>,
+}
+
+fn resolve_url(url: &str, source: &str, docs: &Path, page: &mut Page) -> Result<ResolvedUrl> {
     if url.starts_with("//")
         || url.starts_with('/')
         || url
@@ -54,11 +59,15 @@ fn resolve_url(url: &str, source: &str, docs: &Path, page: &mut Page) -> Result<
             .unwrap_or_default()
             .contains(':')
     {
-        return Ok(url.to_owned());
+        return Ok(ResolvedUrl {
+            href: url.into(),
+            archive_size: None,
+        });
     }
     let (path, suffix) = url.split_at(url.find(['?', '#']).unwrap_or(url.len()));
     let decoded = percent_decode_str(path).decode_utf8()?;
-    let mut parts: Vec<_> = source.split('/').collect();
+    // Ссылки вычисляются от исходной страницы. В публичный адрес каталог pages не входит.
+    let mut parts: Vec<_> = std::iter::once("pages").chain(source.split('/')).collect();
     if !path.is_empty() {
         parts.pop();
         for part in decoded.split('/') {
@@ -71,33 +80,64 @@ fn resolve_url(url: &str, source: &str, docs: &Path, page: &mut Page) -> Result<
         }
     }
     let target = parts.join("/");
-    if !docs.join(&target).is_file() {
+    let file = docs.join(&target);
+    if !file.is_file() {
         bail!("Файл по ссылке отсутствует: {url}");
     }
-    let is_page = target.ends_with(".md");
-    if is_page {
+    let target_page = target
+        .strip_prefix("pages/")
+        .filter(|path| path.ends_with(".md"));
+    if let Some(target_page) = target_page {
         if let Some((_, anchor)) = suffix.split_once('#') {
             if !anchor.is_empty() {
                 page.anchors.push((
-                    target.clone(),
+                    target_page.to_owned(),
                     percent_decode_str(anchor).decode_utf8()?.into_owned(),
                 ));
             }
         }
+    } else if !target.starts_with("assets/") && !target.starts_with("content/") {
+        bail!("Файл по ссылке не входит в публикуемые каталоги: {url}");
     }
     if path.is_empty() {
-        return Ok(suffix.to_owned());
+        return Ok(ResolvedUrl {
+            href: suffix.into(),
+            archive_size: None,
+        });
     }
+    let archive_size = if file
+        .extension()
+        .is_some_and(|extension| extension.eq_ignore_ascii_case("zip"))
+    {
+        Some(
+            file.metadata()
+                .with_context(|| format!("Не удалось определить размер {}", file.display()))?
+                .len(),
+        )
+    } else {
+        None
+    };
     let prefix = "../".repeat(route(source).matches('/').count());
-    let published = if is_page {
-        format!("{}index.html", route(&target))
+    let published = if let Some(target_page) = target_page {
+        format!("{}index.html", route(target_page))
     } else {
         target
     };
-    Ok(format!(
-        "{prefix}{}{suffix}",
-        utf8_percent_encode(&published, URL_PATH)
-    ))
+    Ok(ResolvedUrl {
+        href: format!(
+            "{prefix}{}{suffix}",
+            utf8_percent_encode(&published, URL_PATH)
+        ),
+        archive_size,
+    })
+}
+
+fn download_size(bytes: u64) -> String {
+    if bytes >= 1_000_000 {
+        format!("{:.1} МБ", bytes as f64 / 1_000_000.0).replace('.', ",")
+    } else {
+        format!("{} КБ", bytes.div_ceil(1_000))
+    }
 }
 
 fn link_attributes(block: &str) -> Result<String> {
@@ -143,6 +183,7 @@ fn extract_attributes(
         let (block, _) = block
             .split_once(" }")
             .context("Незакрытый блок атрибутов ссылки")?;
+        // Сохраняем смещение ссылки в тексте, из которого удалены предыдущие блоки атрибутов.
         let start = source.len() + range.start - copied;
         source.push_str(&markdown[copied..range.end]);
         copied = range.end + block.len() + 4;
@@ -185,7 +226,7 @@ fn render_section(
         .collect();
     let mut rendered = Vec::with_capacity(events.len());
     let mut heading = false;
-    let mut annotated_link = false;
+    let mut raw_link_end = None;
     for (index, (event, range)) in events.iter().enumerate() {
         let event = match event.clone() {
             Event::Start(Tag::Heading { level, .. }) => {
@@ -220,16 +261,29 @@ fn render_section(
                 title,
                 id,
             }) => {
-                let href = resolve_url(&dest_url, source, docs, page)?;
-                if let Some(attrs) = attributes.get(&range.start) {
-                    annotated_link = true;
+                let ResolvedUrl { href, archive_size } =
+                    resolve_url(&dest_url, source, docs, page)?;
+                let attrs = attributes.get(&range.start);
+                if attrs.is_some() || archive_size.is_some() {
+                    let download = if let Some(bytes) = archive_size {
+                        raw_link_end = Some(format!(" · {}</a>", download_size(bytes)));
+                        " download"
+                    } else {
+                        raw_link_end = Some("</a>".into());
+                        ""
+                    };
                     let title = if title.is_empty() {
                         String::new()
                     } else {
                         format!(" title=\"{}\"", escape(&title))
                     };
                     Event::InlineHtml(
-                        format!("<a href=\"{}\"{title}{attrs}>", escape(&href)).into(),
+                        format!(
+                            "<a href=\"{}\"{title}{}{download}>",
+                            escape(&href),
+                            attrs.map_or("", String::as_str)
+                        )
+                        .into(),
                     )
                 } else {
                     Event::Start(Tag::Link {
@@ -240,9 +294,8 @@ fn render_section(
                     })
                 }
             }
-            Event::End(TagEnd::Link) if annotated_link => {
-                annotated_link = false;
-                Event::InlineHtml("</a>".into())
+            Event::End(TagEnd::Link) if raw_link_end.is_some() => {
+                Event::InlineHtml(raw_link_end.take().unwrap().into())
             }
             Event::Start(Tag::Image {
                 link_type,
@@ -250,7 +303,7 @@ fn render_section(
                 title,
                 id,
             }) => {
-                let href = resolve_url(&dest_url, source, docs, page)?;
+                let ResolvedUrl { href, .. } = resolve_url(&dest_url, source, docs, page)?;
                 Event::Start(Tag::Image {
                     link_type,
                     dest_url: href.into(),
@@ -330,6 +383,11 @@ pub fn render(markdown: &str, source: &str, docs: &Path) -> Result<Page> {
         }
     }
     render_section(&section, source, docs, &mut page, &mut ids)?;
+    if source.starts_with("achievements/") {
+        page.html = page
+            .html
+            .replace("<img src=", "<img loading=\"lazy\" decoding=\"async\" src=");
+    }
     Ok(page)
 }
 
@@ -342,24 +400,37 @@ mod tests {
         let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../portfolio");
         let source = concat!(
             "<section markdown=\"1\">\n<div class=\"grid cards\" markdown=\"1\">\n\n",
-            "-   [![Фото](../assets/img/portrait.jpg)](../assets/img/portrait.jpg){ data-name=\"portfolio_1\" }\n\n",
+            "-   [![Фото](../../assets/img/portrait.jpg)](../../assets/img/portrait.jpg){ data-name=\"portfolio_1\" }\n\n",
             "    [Главная](../index.md){ .md-button } [Материалы](students.md){ .md-button }\n\n",
             "</div>\n</section>\n",
         );
         let page = render(source, "materials/teacher.md", &docs)?;
-        assert!(page
-            .html
-            .contains("<section>\n<div class=\"grid cards\">\n<ul>"));
-        assert!(page
-            .html
-            .contains("<a href=\"../../assets/img/portrait.jpg\" data-name=\"portfolio_1\"><img"));
-        assert!(page
-            .html
-            .contains("href=\"../../index.html\" class=\"md-button\">Главная"));
-        assert!(page.html.contains(
-            "href=\"../../materials/students/index.html\" class=\"md-button\">Материалы"
-        ));
-        assert!(!page.html.contains("markdown="));
+        assert!(
+            page.html
+                .contains("<section>\n<div class=\"grid cards\">\n<ul>"),
+            "Список должен остаться во вложенном HTML-контейнере"
+        );
+        assert!(
+            page.html.contains(
+                "<a href=\"../../assets/img/portrait.jpg\" data-name=\"portfolio_1\"><img"
+            ),
+            "Ссылка на изображение должна сохранить атрибут фильтра"
+        );
+        assert!(
+            page.html
+                .contains("href=\"../../index.html\" class=\"md-button\">Главная"),
+            "Ссылка на главную должна открывать HTML-файл"
+        );
+        assert!(
+            page.html.contains(
+                "href=\"../../materials/students/index.html\" class=\"md-button\">Материалы"
+            ),
+            "Ссылка на соседнюю страницу должна использовать публичный адрес"
+        );
+        assert!(
+            !page.html.contains("markdown="),
+            "Служебный атрибут не публикуется"
+        );
         Ok(())
     }
 
@@ -371,10 +442,68 @@ mod tests {
             "index.md",
             &docs,
         )?;
-        assert_eq!(page.headings[0].id, "раздел-1");
-        assert_eq!(page.headings[1].id, "раздел-1_1");
+        assert_eq!(
+            page.headings[0].id, "раздел-1",
+            "Кириллица сохраняется в якоре"
+        );
+        assert_eq!(
+            page.headings[1].id, "раздел-1_1",
+            "Одинаковые заголовки должны иметь разные якоря"
+        );
         assert_eq!(page.anchors, [("index.md".into(), "раздел-1".into())]);
-        assert!(render("[Ссылка](missing.md)", "index.md", &docs).is_err());
+        assert!(
+            render("[Ссылка](missing.md)", "index.md", &docs).is_err(),
+            "Отсутствующая страница должна остановить сборку"
+        );
+        assert!(
+            render("[Ссылка](../../README.md)", "index.md", &docs).is_err(),
+            "Ссылка не может выйти за пределы портфолио"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn award_images_are_lazy_loaded_but_the_home_portrait_is_not() -> Result<()> {
+        let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../portfolio");
+        let awards = render(
+            "![Диплом](../../assets/img/portrait.jpg)",
+            "achievements/teacher.md",
+            &docs,
+        )?;
+        assert!(
+            awards
+                .html
+                .contains("<img loading=\"lazy\" decoding=\"async\""),
+            "Изображения галереи загружаются по мере прокрутки"
+        );
+        let home = render("![Портрет](../assets/img/portrait.jpg)", "index.md", &docs)?;
+        assert!(
+            home.html.contains("<img src="),
+            "Портрет на главной загружается сразу"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn local_archives_show_the_download_size() -> Result<()> {
+        let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../portfolio");
+        let archive = "../../content/materials/students/lift-2025.zip";
+        let bytes = docs
+            .join("content/materials/students/lift-2025.zip")
+            .metadata()?
+            .len();
+        let page = render(
+            &format!("[Архив]({archive}){{ .md-button }}"),
+            "materials/students.md",
+            &docs,
+        )?;
+        assert!(
+            page.html.contains(&format!(
+                "class=\"md-button\" download>Архив · {}</a>",
+                download_size(bytes)
+            )),
+            "Кнопка скачивания показывает размер архива"
+        );
         Ok(())
     }
 }

@@ -18,7 +18,7 @@
 
 Квалификация: **техник-программист**.
 
-[Открыть диплом (PDF)](content/education/yarovsk_polytechnic_college.pdf){ .md-button }
+[Открыть документ](../content/education/yarovsk_polytechnic_college.pdf){ .md-button }
 
 </div>
 
@@ -32,7 +32,7 @@
 
 Программа «Педагог среднего профессионального образования. Теория и практика реализации ФГОС нового поколения». Диплом предоставляет право на ведение профессиональной деятельности в сфере образования и подтверждает присвоение квалификации **«Преподаватель»**.
 
-[Открыть диплом (PDF)](content/education/moscow_institute_of_professional_retraining_and_advanced_training_of_teachers.pdf){ .md-button }
+[Открыть документ](../content/education/moscow_institute_of_professional_retraining_and_advanced_training_of_teachers.pdf){ .md-button }
 
 </div>
 
@@ -47,7 +47,7 @@
 
 Центр добровольчества Абилимпикс в Алтайском крае на базе КГБПОУ «Бийский государственный колледж».
 
-[Открыть документ (PDF)](content/education/volunteer_abilympics.pdf){ .md-button }
+[Открыть документ](../content/education/volunteer_abilympics.pdf){ .md-button }
 
 </div>
 <div class="portfolio-panel portfolio-credential" markdown="1">
@@ -58,7 +58,7 @@
 
 Удостоверение о повышении квалификации по организации проектной деятельности обучающихся СПО.
 
-[Открыть удостоверение (PDF)](content/education/organization_project_activity_students_spo.pdf){ .md-button }
+[Открыть документ](../content/education/organization_project_activity_students_spo.pdf){ .md-button }
 
 </div>
 </div>

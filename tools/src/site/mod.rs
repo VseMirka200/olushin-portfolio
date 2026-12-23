@@ -1,6 +1,7 @@
 mod markdown;
 
 use std::collections::{BTreeMap, HashSet};
+use std::ffi::OsStr;
 use std::fmt::Write as _;
 use std::fs;
 use std::io::{ErrorKind, Write as _};
@@ -15,7 +16,7 @@ use serde::Serialize;
 
 use markdown::{escape, route, Page};
 
-const SITE_URL: &str = "https://vsemirka200.github.io/olushin-portfolio/";
+const DEFAULT_SITE_URL: &str = "https://vsemirka200.github.io/olushin-portfolio/";
 const SITE_NAME: &str = "Портфолио · Олюшин Владислав Викторович";
 const REPOSITORY: &str = "https://github.com/VseMirka200/olushin-portfolio";
 const DESCRIPTION: &str = "Персональное педагогическое портфолио Олюшина Владислава Викторовича";
@@ -60,6 +61,28 @@ struct SearchEntry<'a> {
     text: String,
 }
 
+pub fn site_url(value: Option<&OsStr>) -> Result<String> {
+    let Some(value) = value else {
+        return Ok(DEFAULT_SITE_URL.into());
+    };
+    let address = value.to_str().context("Адрес сайта должен быть в UTF-8")?;
+    let (scheme, rest) = address
+        .split_once("://")
+        .context("Укажите полный адрес сайта с http:// или https://")?;
+    let authority = rest.split('/').next().unwrap_or_default();
+    if !matches!(scheme, "http" | "https")
+        || authority.is_empty()
+        || authority.contains('@')
+        || address.contains(['\\', '?', '#', '"', '<', '>'])
+        || address.chars().any(|c| c.is_whitespace() || c.is_control())
+    {
+        bail!(
+            "Укажите адрес сайта с http:// или https:// без имени пользователя, параметров и якоря"
+        );
+    }
+    Ok(format!("{}/", address.trim_end_matches('/')))
+}
+
 fn navigation(active: &str, prefix: &str) -> Vec<NavigationItem<'static>> {
     NAVIGATION
         .iter()
@@ -87,23 +110,35 @@ fn navigation(active: &str, prefix: &str) -> Vec<NavigationItem<'static>> {
         .collect()
 }
 
-fn copy_assets(docs: &Path, output: &Path, pages: &HashSet<&Path>) -> Result<()> {
+fn validate_navigation(directory: &Path, pages: &HashSet<PathBuf>) -> Result<()> {
+    for entry in fs::read_dir(directory)
+        .with_context(|| format!("Не удалось прочитать {}", directory.display()))?
+    {
+        let entry = entry?;
+        let path = entry.path();
+        if entry.file_type()?.is_dir() {
+            validate_navigation(&path, pages)?;
+        } else if path.is_file()
+            && path.extension().is_some_and(|extension| extension == "md")
+            && !pages.contains(&path)
+        {
+            bail!("Страница отсутствует в навигации: {}", path.display());
+        }
+    }
+    Ok(())
+}
+
+fn copy_assets(docs: &Path, output: &Path) -> Result<()> {
     fs::create_dir_all(output)?;
     for entry in fs::read_dir(docs)? {
         let entry = entry?;
         let asset = entry.path();
         let target = output.join(entry.file_name());
         if entry.file_type()?.is_dir() {
-            copy_assets(&asset, &target, pages)?;
+            copy_assets(&asset, &target)?;
         } else if asset.is_file() {
-            if asset.extension().is_some_and(|extension| extension == "md") {
-                if !pages.contains(asset.as_path()) {
-                    bail!("Страница отсутствует в навигации: {}", asset.display());
-                }
-            } else {
-                fs::copy(&asset, target)
-                    .with_context(|| format!("Не удалось скопировать {}", asset.display()))?;
-            }
+            fs::copy(&asset, target)
+                .with_context(|| format!("Не удалось скопировать {}", asset.display()))?;
         }
     }
     Ok(())
@@ -115,6 +150,7 @@ fn write_page(
     source: &str,
     title: &str,
     page: &Page,
+    site_url: &str,
 ) -> Result<()> {
     let not_found = source.is_empty();
     let path = if not_found {
@@ -123,7 +159,7 @@ fn write_page(
         route(source)
     };
     let prefix = if not_found {
-        SITE_URL.into()
+        site_url.into()
     } else {
         "../".repeat(path.matches('/').count())
     };
@@ -137,13 +173,14 @@ fn write_page(
     let html = environment.get_template("page.html")?.render(context! {
         site_name => SITE_NAME,
         description => DESCRIPTION,
-        canonical => (!not_found).then(|| format!("{SITE_URL}{path}")),
+        canonical => (!not_found).then(|| format!("{site_url}{path}")),
         repository => REPOSITORY,
         title,
         home => source == "index.md",
         prefix,
         navigation,
         headings,
+        gallery => page.html.contains("portfolio-gallery"),
         body => &page.html,
     })?;
     let file = if not_found {
@@ -155,10 +192,11 @@ fn write_page(
     fs::write(&file, html).with_context(|| format!("Не удалось записать {}", file.display()))
 }
 
-fn build(docs: &Path, output: &Path) -> Result<()> {
+fn build(docs: &Path, output: &Path, site_url: &str) -> Result<()> {
+    let pages_dir = docs.join("pages");
     let mut pages = BTreeMap::new();
     for &(source, title) in NAVIGATION.iter().flat_map(|(_, entries)| entries.iter()) {
-        let file = docs.join(source);
+        let file = pages_dir.join(source);
         let markdown = fs::read_to_string(&file)
             .with_context(|| format!("Не удалось прочитать {}", file.display()))?;
         let page = markdown::render(&markdown, source, docs)
@@ -176,18 +214,19 @@ fn build(docs: &Path, output: &Path) -> Result<()> {
         }
     }
 
-    let sources: Vec<_> = pages.keys().map(|source| docs.join(source)).collect();
-    copy_assets(
-        docs,
-        output,
-        &sources.iter().map(PathBuf::as_path).collect(),
+    validate_navigation(
+        &pages_dir,
+        &pages.keys().map(|source| pages_dir.join(source)).collect(),
     )?;
+    for directory in ["assets", "content"] {
+        copy_assets(&docs.join(directory), &output.join(directory))?;
+    }
     let mut environment = Environment::new();
-    environment.add_template("page.html", include_str!("page.html"))?;
+    environment.add_template("page.html", include_str!("../../templates/page.html"))?;
     let mut sitemap = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
     let mut search = Vec::new();
     for (source, (title, page)) in &pages {
-        write_page(&environment, output, source, title, page)?;
+        write_page(&environment, output, source, title, page, site_url)?;
         let location = route(source);
         let title = page
             .headings
@@ -195,7 +234,7 @@ fn build(docs: &Path, output: &Path) -> Result<()> {
             .map_or(*title, |heading| heading.title.as_str());
         writeln!(
             sitemap,
-            "  <url><loc>{SITE_URL}{}</loc></url>",
+            "  <url><loc>{site_url}{}</loc></url>",
             escape(&location)
         )
         .unwrap();
@@ -205,7 +244,7 @@ fn build(docs: &Path, output: &Path) -> Result<()> {
                 main_text.push_str(&heading.text);
             } else {
                 search.push(SearchEntry {
-                    location: format!("{location}#{}", heading.id),
+                    location: format!("{location}index.html#{}", heading.id),
                     page: title,
                     title: &heading.title,
                     text: heading
@@ -217,7 +256,7 @@ fn build(docs: &Path, output: &Path) -> Result<()> {
             }
         }
         search.push(SearchEntry {
-            location,
+            location: format!("{location}index.html"),
             page: title,
             title,
             text: main_text.split_whitespace().collect::<Vec<_>>().join(" "),
@@ -233,7 +272,6 @@ fn build(docs: &Path, output: &Path) -> Result<()> {
     gzip.finish()?;
     fs::create_dir_all(output.join("search"))?;
     let index = serde_json::to_string(&search)?;
-    fs::write(output.join("search/search_index.json"), &index)?;
     fs::write(
         output.join("search/search_index.js"),
         format!("window.portfolioSearchIndex = {index};\n"),
@@ -247,6 +285,7 @@ fn build(docs: &Path, output: &Path) -> Result<()> {
             html: "<h1>Страница не найдена</h1><p>Выберите нужный раздел в меню.</p>".into(),
             ..Page::default()
         },
+        site_url,
     )?;
     Ok(())
 }
@@ -271,17 +310,20 @@ fn publish(staged: &Path, site: &Path, backup: &Path) -> Result<()> {
     Ok(())
 }
 
-fn main() -> Result<()> {
-    let tools = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let root = tools.parent().context("Не найден корень репозитория")?;
-    let target = tools.join("target");
+pub fn build_and_publish(root: &Path, site_url: &str) -> Result<()> {
+    let target = root.join("tools/target");
     fs::create_dir_all(&target)?;
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
     let package = target.join(format!("site-{}-{stamp}", std::process::id()));
     fs::create_dir(&package)?;
     let staged = package.join("new");
     let backup = package.join("previous");
-    if let Err(error) = build(&root.join("portfolio"), &staged) {
+    let portfolio = root.join("portfolio");
+    // Предыдущая сборка остаётся на месте, пока новая не пройдёт проверку файлов.
+    let prepared = build(&portfolio, &staged, site_url).and_then(|()| {
+        crate::verify::verify_directory(&portfolio.join("content"), &staged.join("content"))
+    });
+    if let Err(error) = prepared {
         let _ = fs::remove_dir_all(&package);
         return Err(error);
     }
@@ -290,4 +332,29 @@ fn main() -> Result<()> {
     fs::remove_dir_all(package)?;
     println!("Сайт собран в {}", site.display());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accepts_a_deployment_subdirectory_and_rejects_non_site_urls() {
+        assert_eq!(site_url(None).unwrap(), DEFAULT_SITE_URL);
+        assert_eq!(
+            site_url(Some(OsStr::new("https://example.org/portfolio/demo"))).unwrap(),
+            "https://example.org/portfolio/demo/"
+        );
+        for value in [
+            "file:///portfolio",
+            "https:///portfolio",
+            "https://example.org/?test",
+            "https://user@example.org/",
+        ] {
+            assert!(
+                site_url(Some(OsStr::new(value))).is_err(),
+                "Недопустимый адрес сайта: {value}"
+            );
+        }
+    }
 }
