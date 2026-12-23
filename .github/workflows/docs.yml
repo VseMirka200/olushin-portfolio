@@ -17,32 +17,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: tools/requirements.txt
-      - run: python -m pip install -r tools/requirements.txt
+      - run: rustup toolchain install stable --profile minimal
+      - name: Проверить генератор сайта
+        run: cargo +stable test --locked --manifest-path tools/Cargo.toml
       - name: Проверить актуальность галерей
         run: |
-          python tools/achievements/generate.py
+          cargo +stable run --locked --manifest-path tools/Cargo.toml --bin generate-achievements
           git diff --exit-code -- portfolio/achievements
-      - run: python -m mkdocs build --strict
+      - name: Собрать сайт
+        run: cargo +stable run --locked --manifest-path tools/Cargo.toml --bin build-site
       - name: Проверить опубликованные материалы
-        run: |
-          python - <<'PY'
-          from filecmp import cmp
-          from pathlib import Path
-
-          portfolio = Path("portfolio")
-          for path in (portfolio / "content").rglob("*"):
-              if path.is_file():
-                  published = Path("site") / path.relative_to(portfolio)
-                  if not published.is_file():
-                      raise SystemExit(f"Не найден файл: {published}")
-                  if not cmp(path, published, shallow=False):
-                      raise SystemExit(f"Файл изменён: {published}")
-          PY
+        run: cargo +stable run --locked --manifest-path tools/Cargo.toml --bin verify-published
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

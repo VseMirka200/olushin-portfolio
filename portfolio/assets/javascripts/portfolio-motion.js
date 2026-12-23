@@ -116,9 +116,7 @@
     };
   }
 
-  if (typeof document$ !== "undefined" && typeof document$.subscribe === "function") {
-    document$.subscribe(initialize);
-  } else if (document.readyState === "loading") {
+  if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
   } else {
     initialize();

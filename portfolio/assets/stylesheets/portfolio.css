@@ -1,4 +1,4 @@
-/* Цвета компонентов используют переменные активной палитры Material. */
+/* Цвета компонентов используют переменные активной палитры сайта. */
 :root {
   --portfolio-radius: .75rem;
   --portfolio-border: var(--md-default-fg-color--lightest);

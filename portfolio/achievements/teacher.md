@@ -1,4 +1,4 @@
-<!-- Страница создаётся скриптом tools/achievements/generate.py. -->
+<!-- Страница создаётся программой tools/achievements/generate.rs. -->
 
 # Достижения преподавателя
 

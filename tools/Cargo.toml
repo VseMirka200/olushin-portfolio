@@ -1,0 +1,27 @@
+[package]
+name = "portfolio-tools"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false }
+flate2 = "1"
+minijinja = "2"
+percent-encoding = "2"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[bin]]
+name = "generate-achievements"
+path = "achievements/generate.rs"
+
+[[bin]]
+name = "verify-published"
+path = "verify-published.rs"
+
+[[bin]]
+name = "build-site"
+path = "site/main.rs"
