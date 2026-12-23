@@ -96,6 +96,9 @@
   --portfolio-card-min: 230px;
   --portfolio-card-gap: clamp(.55rem, 1.4vw, .75rem);
   --portfolio-card-repeat: auto-fit;
+}
+.md-typeset :is(.portfolio-two-column, .portfolio-projects),
+.md-typeset :is(.portfolio-gallery, .portfolio-nav).grid.cards > ul {
   display: grid;
   grid-template-columns: repeat(var(--portfolio-card-repeat), minmax(min(100%, max(
     var(--portfolio-card-min),
@@ -115,7 +118,9 @@
   --portfolio-card-repeat: auto-fill;
 }
 .md-typeset :is(.portfolio-gallery, .portfolio-nav).grid.cards > ul {
-  display: contents;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .md-typeset .portfolio-project {
   font-size: .78rem;
