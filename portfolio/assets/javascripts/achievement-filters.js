@@ -39,7 +39,7 @@
     return wrapper;
   }
 
-  function addDescription(card, person, event) {
+  function addDescription(openLink, person, event) {
     if (!person && !event) return;
     const description = element("div", {class: "achievement-description"});
     if (person) {
@@ -53,10 +53,7 @@
     }
     if (event) description.append(element("span", {}, event));
 
-    // У изображения в конце указана дата, у PDF в конце находится кнопка.
-    const paragraphs = card.querySelectorAll(":scope > p");
-    const lastParagraph = paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
-    card.insertBefore(description, lastParagraph);
+    openLink.parentElement.previousElementSibling.before(description);
   }
 
   function readGroup(gallery) {
@@ -75,7 +72,7 @@
       const eventName = decodeURIComponent(event);
       const searchText = normalize([card.textContent, label, filename, personName, eventName, year, date, decodeURIComponent(academic)].join(" "));
       // У материалов сведения уже присутствуют в Markdown и индексе поиска сайта.
-      if (kind !== "materials") addDescription(card, audience === "students" ? personName : "", eventName);
+      if (kind !== "materials") addDescription(link, audience === "students" ? personName : "", eventName);
       cards.push({
         card,
         category,

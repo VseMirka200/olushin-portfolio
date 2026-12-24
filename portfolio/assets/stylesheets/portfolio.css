@@ -151,6 +151,14 @@
   flex-wrap: wrap;
   gap: .35rem;
 }
+.md-typeset .portfolio-gallery:not([data-kind="materials"]) li > p:nth-last-child(2) {
+  margin-top: auto;
+  padding-top: .4rem;
+}
+.md-typeset .portfolio-gallery:not([data-kind="materials"]) li > p:last-child {
+  margin-top: 0;
+  padding-top: .25rem;
+}
 .md-typeset .portfolio-project h2 {
   font-size: 1.05rem;
   margin: 0 0 .45rem;

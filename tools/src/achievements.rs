@@ -163,17 +163,17 @@ fn read_filenames(folder: &Path) -> Result<Vec<String>> {
 fn render_card(
     output: &mut String,
     award: &Award<'_>,
-    group: &str,
-    category: &str,
+    category_path: &str,
     singular: &str,
     metadata: &Metadata,
+    preview: Option<&str>,
 ) {
-    let info = metadata.get(&format!("{group}/{category}/{}", award.stem));
+    let info = metadata.get(&format!("{category_path}/{}", award.stem));
     let property = |key| {
         info.and_then(|entry| entry.get(key))
             .map_or("", String::as_str)
     };
-    let relative = format!("content/achievements/{group}/{category}/{}", award.filename);
+    let relative = format!("content/achievements/{category_path}/{}", award.filename);
     let href = format!("../../{}", utf8_percent_encode(&relative, PATH_ENCODING));
     let label = &award.issued.label;
     // Значения кодируются перед вставкой, чтобы кавычки и пробелы не ломали атрибуты Markdown.
@@ -186,15 +186,20 @@ fn render_card(
         ("event", property("event")),
     ];
 
-    if award.is_pdf {
+    if let Some(preview) = preview.or((!award.is_pdf).then_some(href.as_str())) {
         write!(
             output,
-            "-   **{singular} · {label}**\n\n    [Открыть документ]({href}){{ .md-button"
+            "-   [![{singular} · {label}]({preview})]({href})\n\n    "
         )
         .unwrap();
     } else {
-        write!(output, "-   [![{singular} · {label}]({href})]({href}){{").unwrap();
+        output.push_str("-   ");
     }
+    write!(
+        output,
+        "**{singular}**\n\n    {label}\n\n    [Открыть документ]({href}){{ .md-button"
+    )
+    .unwrap();
     for (key, value) in attributes
         .into_iter()
         .filter(|(_, value)| !value.is_empty())
@@ -203,9 +208,6 @@ fn render_card(
         write!(output, " data-{key}=\"{encoded}\"").unwrap();
     }
     output.push_str(" }\n\n");
-    if !award.is_pdf {
-        write!(output, "    **{singular}**\n\n    {label}\n\n").unwrap();
-    }
 }
 
 fn render_page(
@@ -229,7 +231,9 @@ fn render_page(
     let mut sections = String::new();
     let group_dir = portfolio.join("content/achievements").join(group);
     for (category, label, singular) in CATEGORIES {
-        let files = read_filenames(&group_dir.join(category))?;
+        let category_dir = group_dir.join(category);
+        let category_path = format!("{group}/{category}");
+        let files = read_filenames(&category_dir)?;
         let mut awards: Vec<_> = files
             .iter()
             .filter_map(|file| Award::from_filename(file))
@@ -244,7 +248,21 @@ fn render_page(
         write!(sections, "\n## {label}\n\n<div class=\"grid cards portfolio-gallery\" markdown=\"1\" \
                          data-category=\"{category}\" data-label=\"{label}\" data-audience=\"{group}\">\n\n").unwrap();
         for award in &awards {
-            render_card(&mut sections, award, group, category, singular, metadata);
+            let preview = award.is_pdf.then(|| format!("previews/{}.png", award.stem));
+            let preview = preview
+                .filter(|file| category_dir.join(file).is_file())
+                .map(|file| {
+                    let path = format!("content/achievements/{category_path}/{file}");
+                    format!("../../{}", utf8_percent_encode(&path, PATH_ENCODING))
+                });
+            render_card(
+                &mut sections,
+                award,
+                &category_path,
+                singular,
+                metadata,
+                preview.as_deref(),
+            );
         }
         sections.push_str("</div>\n");
     }
@@ -360,12 +378,13 @@ mod tests {
         render_card(
             &mut card,
             &award,
-            "students",
-            "diplomas",
+            "students/diplomas",
             "Диплом",
             &metadata,
+            Some("../../content/achievements/students/diplomas/previews/01_2026-09-01.png"),
         );
 
+        assert!(card.contains("[![Диплом · 01.09.2026](../../content/achievements/students/diplomas/previews/01_2026-09-01.png)](../../content/achievements/students/diplomas/01_2026-09-01.PDF)"));
         assert!(card.contains("[Открыть документ](../../content/achievements/students/diplomas/01_2026-09-01.PDF){ .md-button"), "Ссылка на PDF должна быть кнопкой и указывать на исходный документ");
         assert!(
             card.contains("data-date=\"2026-09-01\""),
