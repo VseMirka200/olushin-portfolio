@@ -61,4 +61,15 @@
 [Открыть документ](../content/education/organization_project_activity_students_spo.pdf){ .md-button }
 
 </div>
+<div class="portfolio-panel portfolio-credential" markdown="1">
+
+<span class="portfolio-eyebrow">Сертификат об обучении</span>
+
+**Первая помощь в рамках комплекса «Готов к санитарной обороне»**
+
+Министерство здравоохранения Алтайского края. Продолжительность обучения — 8 часов. Сертификат от 24 ноября 2026 года.
+
+[Открыть документ](../content/education/first_aid_course.pdf){ .md-button }
+
+</div>
 </div>

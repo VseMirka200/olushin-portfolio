@@ -136,12 +136,6 @@ img { height: auto; max-width: 100%; }
   }
   .site-toc summary, .site-toc a { min-height: 44px; align-content: center; }
   .site-toc a { display: block; }
-}
-@media (max-width: 29rem) {
-  .site-header { min-height: 2.25rem; }
-  .site-brand { font-size: .7rem; }
-  .site-actions { gap: .25rem; }
-  .site-tabs { gap: 0 .65rem; }
   .md-tabs { position: relative; }
   .site-submenu { position: static; }
   .site-tabs .site-submenu ul,
@@ -150,6 +144,12 @@ img { height: auto; max-width: 100%; }
     inset-inline: var(--site-gutter);
     min-width: 0;
   }
+}
+@media (max-width: 29rem) {
+  .site-header { min-height: 2.25rem; }
+  .site-brand { font-size: .7rem; }
+  .site-actions { gap: .25rem; }
+  .site-tabs { gap: 0 .65rem; }
 }
 
 @media (pointer: coarse) {

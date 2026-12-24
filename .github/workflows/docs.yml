@@ -42,6 +42,8 @@ jobs:
       - name: Запустить тесты Rust
         run: cargo +stable test --locked --manifest-path tools/Cargo.toml
       - name: Проверить галереи, собрать сайт и сверить документы
+        env:
+          PORTFOLIO_SITE_URL: ${{ vars.PORTFOLIO_SITE_URL }}
         run: cargo +stable run --locked --manifest-path tools/Cargo.toml -- check
       - name: Подготовить артефакт GitHub Pages
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

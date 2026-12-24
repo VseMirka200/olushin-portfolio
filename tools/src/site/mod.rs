@@ -62,7 +62,7 @@ struct SearchEntry<'a> {
 }
 
 pub fn site_url(value: Option<&OsStr>) -> Result<String> {
-    let Some(value) = value else {
+    let Some(value) = value.filter(|value| !value.is_empty()) else {
         return Ok(DEFAULT_SITE_URL.into());
     };
     let address = value.to_str().context("Адрес сайта должен быть в UTF-8")?;
@@ -224,6 +224,7 @@ fn build(docs: &Path, output: &Path, site_url: &str) -> Result<()> {
     let mut environment = Environment::new();
     environment.add_template("page.html", include_str!("../../templates/page.html"))?;
     let mut sitemap = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
+    let sitemap_base = escape(site_url);
     let mut search = Vec::new();
     for (source, (title, page)) in &pages {
         write_page(&environment, output, source, title, page, site_url)?;
@@ -234,7 +235,7 @@ fn build(docs: &Path, output: &Path, site_url: &str) -> Result<()> {
             .map_or(*title, |heading| heading.title.as_str());
         writeln!(
             sitemap,
-            "  <url><loc>{site_url}{}</loc></url>",
+            "  <url><loc>{sitemap_base}{}</loc></url>",
             escape(&location)
         )
         .unwrap();
@@ -341,6 +342,7 @@ mod tests {
     #[test]
     fn accepts_a_deployment_subdirectory_and_rejects_non_site_urls() {
         assert_eq!(site_url(None).unwrap(), DEFAULT_SITE_URL);
+        assert_eq!(site_url(Some(OsStr::new(""))).unwrap(), DEFAULT_SITE_URL);
         assert_eq!(
             site_url(Some(OsStr::new("https://example.org/portfolio/demo"))).unwrap(),
             "https://example.org/portfolio/demo/"

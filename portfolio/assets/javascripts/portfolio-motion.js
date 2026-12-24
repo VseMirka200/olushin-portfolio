@@ -65,9 +65,12 @@
     const close = node("button", "portfolio-lightbox-close");
     close.type = "button";
     close.setAttribute("aria-label", "Закрыть просмотр");
+    const openFile = node("a", "portfolio-lightbox-file", "Открыть файл");
+    openFile.target = "_blank";
+    openFile.rel = "noopener";
     const image = node("img", "portfolio-lightbox-image");
     const frame = node("iframe", "portfolio-lightbox-pdf");
-    toolbar.append(title, close);
+    toolbar.append(title, openFile, close);
     dialog.append(toolbar, image, frame);
     article.append(dialog);
 
@@ -89,6 +92,7 @@
     const show = (entry) => {
       active = entry;
       title.textContent = entry.title;
+      openFile.href = entry.file.href;
       image.alt = entry.title;
       frame.title = entry.title;
       image.hidden = entry.pdf;
