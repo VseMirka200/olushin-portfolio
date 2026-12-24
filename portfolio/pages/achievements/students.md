@@ -12,7 +12,7 @@
 
 <div class="portfolio-facts" markdown="1">
 
--   **14**
+-   **15**
 
     Дипломы
 
@@ -25,6 +25,10 @@
 ## Дипломы
 
 <div class="grid cards portfolio-gallery" markdown="1" data-category="diplomas" data-label="Дипломы" data-audience="students">
+
+-   **Диплом · 20.12.2026**
+
+    [Открыть документ](../../content/achievements/students/diplomas/18_2026-12-20.pdf){ .md-button data-name="18_2026-12-20" data-year="2026" data-date="2026-12-20" data-academic="2026%E2%80%932027" data-person="%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%98%D0%BB%D1%8C%D1%8F%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87" data-event="%D0%9D%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%B3%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82%D1%8B%20%D0%BF%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8F%20%E2%80%94%20I%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%B2%20%D1%81%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%C2%AB%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%C2%BB" }
 
 -   [![Диплом · 2026 год · без точной даты](../../content/achievements/students/diplomas/17_2026-undated.webp)](../../content/achievements/students/diplomas/17_2026-undated.webp){ data-name="17_2026-undated" data-year="2026" data-person="%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%98%D0%BB%D1%8C%D1%8F%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87" data-event="%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%B5%20%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2%D1%8B" }
 
